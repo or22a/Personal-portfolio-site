@@ -262,8 +262,7 @@
 }
 
 .project-card.has-photo {
-  grid-row: unset;
-  align-self: unset;
+  grid-column: 1 / -1;
 }
     .project-card {
       background: white;
@@ -511,7 +510,7 @@
       <div class="project-grid" id="project-grid">
   
       <div class="project-card taped has-photo" data-tags="coursework web systems">
-  <img src="baking_contest1.png" alt="Baking Contest App" style="width:100%; margin-bottom:1rem; display:block; opacity:0.92;">
+  <img src="baking_contest1.png" alt="Baking Contest App" style="width:100%; display:block; margin-bottom:1rem; border: 1.5px solid var(--paper-darker); padding: 3px; box-sizing: border-box;">
   <div class="card-course">COP 4521 · Programming Secure, Parallel and Distributed Applications · Fall 2025</div>
   <div class="card-title">Baking Contest Management System</div>
   <div class="card-desc">A full-stack Flask web app with session-based login, Fernet encryption for sensitive user data, and role-based access control across three security levels. Features client-side JS validation, a SQLite backend, and views for managing users, contest entries, and results — with protected routes enforcing permissions per user level.</div>
