@@ -257,11 +257,16 @@
 
     /* PROJECT GRID — notebook card style */
     .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.2rem;
-    }
-
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  grid-auto-rows: auto;
+  align-items: start;
+}
+.project-card.has-photo {
+  grid-row: span 2;
+  align-self: stretch;
+}
     .project-card {
       background: white;
       padding: 1.4rem 1.5rem;
