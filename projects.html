@@ -38,7 +38,6 @@
       opacity: 0.4;
     }
    
-    /* NAV */
     nav {
       position: sticky;
       top: 0;
@@ -70,7 +69,6 @@
     .nav-links a:hover { color: var(--paper); }
     .nav-links a.active { color: var(--paper); border-bottom: 1.5px solid rgba(245,240,232,0.5); padding-bottom: 2px; }
 
-    /* PAGE WRAPPER */
     .page {
       max-width: 860px;
       margin: 3rem auto;
@@ -100,7 +98,6 @@
       position: relative;
     }
 
-    /* PAGE HEADER */
     .page-header {
       position: relative;
       padding-bottom: 3rem;
@@ -145,10 +142,7 @@
       color: var(--green-muted);
       margin-bottom: 0.5rem;
     }
-    .breadcrumb a {
-      color: var(--green-muted);
-      text-decoration: none;
-    }
+    .breadcrumb a { color: var(--green-muted); text-decoration: none; }
     .breadcrumb a:hover { color: var(--green); }
 
     .page-title {
@@ -171,14 +165,6 @@
       margin-bottom: 0.5rem;
     }
 
-    .page-note {
-      font-family: 'Caveat', cursive;
-      font-size: 1.1rem;
-      color: var(--green);
-      line-height: 1.5;
-    }
-
-    /* FILTER TABS */
     .filter-bar {
       display: flex;
       gap: 0.5rem;
@@ -213,10 +199,7 @@
       color: var(--paper);
     }
 
-    /* CATEGORY SECTIONS */
-    .category-section {
-      margin-bottom: 3rem;
-    }
+    .category-section { margin-bottom: 3rem; }
 
     .category-header {
       display: flex;
@@ -253,22 +236,20 @@
       min-width: 20px;
     }
 
-    /* PROJECT GRID — notebook card style */
- .project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
-  align-items: start;
-}
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      align-items: start;
+    }
 
-.project-card.has-photo {
-  grid-column: 1 / -1;
-}
+    .project-card.has-photo { grid-column: 1 / -1; }
+
     .project-card {
       background: white;
       padding: 1.4rem 1.5rem;
       position: relative;
-       height: 100%;
+      height: 100%;
       box-shadow: 2px 3px 10px rgba(0,0,0,0.07);
       transition: box-shadow 0.2s, transform 0.2s;
       border-left: 3px solid var(--green);
@@ -278,13 +259,11 @@
       transform: translateY(-2px) rotate(0deg) !important;
     }
 
-    /* Alternate slight rotations */
     .project-card:nth-child(4n+1) { transform: rotate(-0.3deg); }
     .project-card:nth-child(4n+2) { transform: rotate(0.4deg); }
     .project-card:nth-child(4n+3) { transform: rotate(-0.2deg); }
     .project-card:nth-child(4n+4) { transform: rotate(0.3deg); }
 
-    /* Tape strip on some cards */
     .project-card.taped::before {
       content: '';
       position: absolute;
@@ -317,6 +296,36 @@
       color: #555;
       line-height: 1.7;
       margin-bottom: 0.85rem;
+    }
+
+    .card-projects-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-projects-list {
+      list-style: none;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-projects-list li {
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.6;
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .card-projects-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--green);
     }
 
     .card-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
@@ -356,7 +365,6 @@
     .card-link:hover { opacity: 0.7; }
     .card-link::before { content: '→'; font-size: 0.7rem; }
 
-    /* Sticky-note style card for "coming soon" or personal projects */
     .sticky-card {
       background: #d4e8c2;
       padding: 1.2rem 1.4rem;
@@ -383,42 +391,11 @@
       line-height: 1.5;
     }
 
-    /* Annotation flourishes */
-    .annotation {
-      font-family: 'Caveat', cursive;
-      font-size: 0.9rem;
-      color: var(--green);
-      transform: rotate(-1.5deg);
-      display: inline-block;
-      opacity: 0.75;
-    }
-
-    /* Divider */
     .divider {
       height: 1.5px;
       background: linear-gradient(to right, transparent, var(--paper-darker), transparent);
       margin: 2.5rem 0;
     }
-
-    /* Back link */
-    .back-strip {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-    }
-    .back-link {
-      font-family: 'Caveat', cursive;
-      font-size: 1rem;
-      color: var(--green);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: opacity 0.2s;
-    }
-    .back-link:hover { opacity: 0.7; }
-    .back-link::before { content: '←'; }
 
     .corner-fold {
       position: absolute;
@@ -429,7 +406,6 @@
       border-color: transparent transparent var(--paper-darker) transparent;
     }
 
-    /* Footer */
     .footer {
       background: var(--green);
       text-align: center;
@@ -440,7 +416,6 @@
       text-transform: uppercase;
     }
 
-    /* Empty state */
     .empty-note {
       grid-column: 1 / -1;
       text-align: center;
@@ -476,7 +451,6 @@
   <div class="torn-top"></div>
   <div class="page-inner">
 
-    <!-- PAGE HEADER -->
     <div class="page-header">
       <div class="ruled-lines"></div>
       <div class="stamp">class<br>projects</div>
@@ -487,7 +461,6 @@
       </div>
     </div>
 
-    <!-- FILTER BAR -->
     <div class="filter-bar">
       <span class="filter-label">filter by →</span>
       <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
@@ -498,141 +471,124 @@
       <button class="filter-btn" onclick="filterCards('systems', this)">Systems</button>
     </div>
 
-    <!-- ── COURSEWORK ── -->
+    <!-- COURSEWORK -->
     <div class="category-section">
       <div class="category-header">
         <span class="category-label">coursework</span>
         <h2 class="category-title">Class Projects</h2>
         <div class="category-line"></div>
-       
       </div>
 
       <div class="project-grid" id="project-grid">
   
-      <div class="project-card taped" data-tags="coursework web systems">
-  <div class="card-course">COP 4521 · Programming Secure, Parallel and Distributed Applications · Fall 2025</div>
-  <div class="card-title">Baking Contest Management System</div>
-  <div class="card-desc">A full-stack Flask web app with session-based login, Fernet encryption for sensitive user data, and role-based access control across three security levels. Features client-side JS validation, a SQLite backend, and views for managing users, contest entries, and results — with protected routes enforcing permissions per user level.</div>
-  <div class="card-tags">
-    <span class="tag">Python</span>
-    <span class="tag">Flask</span>
-    <span class="tag">SQLite</span>
-    <span class="tag">JavaScript</span>
-    <span class="tag">Encryption</span>
-    <span class="tag outline">Full Stack</span>
-  </div>
-  <div class="card-links">
-    <!--<a class="card-link" href="#">GitHub</a>-->
-  </div>
-</div>
+        <div class="project-card taped" data-tags="coursework web systems">
+          <div class="card-course">COP 4521 · Programming Secure, Parallel and Distributed Applications · Fall 2025</div>
+          <div class="card-title">Baking Contest Management System</div>
+          <div class="card-desc">A full-stack Flask web app with session-based login, Fernet encryption for sensitive user data, and role-based access control across three security levels. Features client-side JS validation, a SQLite backend, and views for managing users, contest entries, and results — with protected routes enforcing permissions per user level.</div>
+          <div class="card-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Encryption</span>
+            <span class="tag outline">Full Stack</span>
+          </div>
+        </div>
+
         <div class="project-card taped" data-tags="coursework systems">
-  <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-  <div class="card-title">Euclidean GCD in x86-64 Assembly</div>
-  <div class="card-desc">Command-line program implementing the Euclidean GCD algorithm in x86-64 NASM assembly. Takes two integers as arguments and returns their greatest common divisor via repeated division — manually handling argument parsing, integer I/O, and register management across multiple linked assembly modules.</div>
-  <div class="card-tags">
-    <span class="tag">x86-64 Assembly</span>
-    <span class="tag">NASM</span>
-    <span class="tag outline">Algorithms</span>
-    <span class="tag outline">Systems</span>
-  </div>
-  <div class="card-links">
-   <!-- <a class="card-link" href="#">GitHub</a>-->
-  </div>
-</div>
-<div class="project-card taped" data-tags="coursework systems">
-  <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-  <div class="card-title">Flex Lexer for a Toy Language</div>
-  <div class="card-desc">A lexical analyzer built with Flex that tokenizes a custom programming language — recognizing keywords, punctuation, and identifiers, and printing each token with its line number. Implements the first stage of a compiler pipeline: scanning raw source text into a labeled token stream.</div>
-  <div class="card-tags">
-    <span class="tag">Flex</span>
-    <span class="tag">C</span>
-    <span class="tag outline">Compilers</span>
-    <span class="tag outline">Systems</span>
-  </div>
-  <div class="card-links">
-    <!-- <a class="card-link" href="#">GitHub</a> -->
-  </div>
-</div>
-       <div class="project-card taped" data-tags="coursework systems">
-  <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-  <div class="card-title">Random Order Generator: C++ vs Racket</div>
-  <div class="card-desc">The same random order generator implemented in both C++ and Racket — comparing imperative and functional programming paradigms side by side. Randomly combines actors, actions, and items into orders until a sentinel value terminates the loop, printing "EPSILON" to signal the end.</div>
-  <div class="card-tags">
-    <span class="tag">C++</span>
-    <span class="tag">Racket</span>
-    <span class="tag outline">Functional</span>
-    <span class="tag outline">Comparative</span>
-  </div>
-  <div class="card-links">
-    <!-- <a class="card-link" href="#">GitHub</a> -->
-  </div>
-</div>
-       <div class="project-card taped" data-tags="coursework systems">
-  <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-  <div class="card-title">Recursive Descent Parser with Parse Tree Visualization</div>
-  <div class="card-desc">Extended a recursive descent parser in C for a toy calculator language — adding support for goto and location statements — and outputting Graphviz digraph code to render visual parse trees. Demonstrates formal grammar implementation and compiler front-end design.</div>
-  <div class="card-tags">
-    <span class="tag">C</span>
-    <span class="tag">Flex</span>
-    <span class="tag">Graphviz</span>
-    <span class="tag outline">Compilers</span>
-    <span class="tag outline">Parsing</span>
-  </div>
-  <div class="card-links">
-    <!-- <a class="card-link" href="#">GitHub</a> -->
-  </div>
-</div>
-     <div class="project-card taped" data-tags="coursework systems">
-  <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-  <div class="card-title">Pollard's Rho Factorization: Four Languages</div>
-  <div class="card-desc">Knuth's Algorithm B for Pollard's Rho prime factorization implemented in four languages — C (with GMP), Gauche Scheme, Go, and OCaml (with Zarith) — comparing imperative, functional, and concurrent paradigms applied to the same number theory algorithm.</div>
-  <div class="card-tags">
-    <span class="tag">C</span>
-    <span class="tag">Scheme</span>
-    <span class="tag">Go</span>
-    <span class="tag">OCaml</span>
-    <span class="tag outline">Number Theory</span>
-    <span class="tag outline">Comparative</span>
-  </div>
-  <div class="card-links">
-    <!-- <a class="card-link" href="#">GitHub</a> -->
-  </div>
-</div>
-<div class="project-card taped" data-tags="coursework systems">
-  <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-  <div class="card-title">Palindrome & Pattern Finder with Regex</div>
-  <div class="card-desc">Bash script using extended regular expressions with back-references to find 5, 6, and 7-letter palindromes, words containing repeated doubled letters, and words with 3+ instances of doubled characters — all searched against a dictionary word list using grep.</div>
-  <div class="card-tags">
-    <span class="tag">Bash</span>
-    <span class="tag">Regex</span>
-    <span class="tag outline">Pattern Matching</span>
-    <span class="tag outline">Systems</span>
-  </div>
-  <div class="card-links">
-    <!-- <a class="card-link" href="#">GitHub</a> -->
-  </div>
-</div>
-<div class="project-card taped" data-tags="coursework systems ml">
-  <div class="card-course">COP4521 · Programming Secure, Parallel and Distributed Applications · Fall 2025</div>
-  <div class="card-title">Parallel Prisoner's Dilemma Simulation</div>
-  <div class="card-desc">Parallelized a grid-based Prisoner's Dilemma simulation using Python multiprocessing with domain decomposition and double-buffering. Distributed row chunks across worker processes with shared memory and barriers for synchronization — achieving up to 10x speedup with 16 processes over the sequential baseline.</div>
-  <div class="card-tags">
-    <span class="tag">Python</span>
-    <span class="tag">Multiprocessing</span>
-    <span class="tag outline">Parallel Computing</span>
-    <span class="tag outline">Game Theory</span>
-    <span class="tag outline">Optimization</span>
-  </div>
-  <div class="card-links">
-    <!-- <a class="card-link" href="#">GitHub</a> -->
-  </div>
-</div>
+          <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+          <div class="card-title">Euclidean GCD in x86-64 Assembly</div>
+          <div class="card-desc">Command-line program implementing the Euclidean GCD algorithm in x86-64 NASM assembly. Takes two integers as arguments and returns their greatest common divisor via repeated division — manually handling argument parsing, integer I/O, and register management across multiple linked assembly modules.</div>
+          <div class="card-tags">
+            <span class="tag">x86-64 Assembly</span>
+            <span class="tag">NASM</span>
+            <span class="tag outline">Algorithms</span>
+            <span class="tag outline">Systems</span>
+          </div>
+        </div>
+
+        <div class="project-card taped" data-tags="coursework systems">
+          <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+          <div class="card-title">Flex Lexer for a Toy Language</div>
+          <div class="card-desc">A lexical analyzer built with Flex that tokenizes a custom programming language — recognizing keywords, punctuation, and identifiers, and printing each token with its line number. Implements the first stage of a compiler pipeline: scanning raw source text into a labeled token stream.</div>
+          <div class="card-tags">
+            <span class="tag">Flex</span>
+            <span class="tag">C</span>
+            <span class="tag outline">Compilers</span>
+            <span class="tag outline">Systems</span>
+          </div>
+        </div>
+
+        <div class="project-card taped" data-tags="coursework systems">
+          <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+          <div class="card-title">Random Order Generator: C++ vs Racket</div>
+          <div class="card-desc">The same random order generator implemented in both C++ and Racket — comparing imperative and functional programming paradigms side by side. Randomly combines actors, actions, and items into orders until a sentinel value terminates the loop, printing "EPSILON" to signal the end.</div>
+          <div class="card-tags">
+            <span class="tag">C++</span>
+            <span class="tag">Racket</span>
+            <span class="tag outline">Functional</span>
+            <span class="tag outline">Comparative</span>
+          </div>
+        </div>
+
+        <div class="project-card taped" data-tags="coursework systems">
+          <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+          <div class="card-title">Recursive Descent Parser with Parse Tree Visualization</div>
+          <div class="card-desc">Extended a recursive descent parser in C for a toy calculator language — adding support for goto and location statements — and outputting Graphviz digraph code to render visual parse trees. Demonstrates formal grammar implementation and compiler front-end design.</div>
+          <div class="card-tags">
+            <span class="tag">C</span>
+            <span class="tag">Flex</span>
+            <span class="tag">Graphviz</span>
+            <span class="tag outline">Compilers</span>
+            <span class="tag outline">Parsing</span>
+          </div>
+        </div>
+
+        <div class="project-card taped" data-tags="coursework systems">
+          <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+          <div class="card-title">Pollard's Rho Factorization: Four Languages</div>
+          <div class="card-desc">Knuth's Algorithm B for Pollard's Rho prime factorization implemented in four languages — C (with GMP), Gauche Scheme, Go, and OCaml (with Zarith) — comparing imperative, functional, and concurrent paradigms applied to the same number theory algorithm.</div>
+          <div class="card-tags">
+            <span class="tag">C</span>
+            <span class="tag">Scheme</span>
+            <span class="tag">Go</span>
+            <span class="tag">OCaml</span>
+            <span class="tag outline">Number Theory</span>
+            <span class="tag outline">Comparative</span>
+          </div>
+        </div>
+
+        <div class="project-card taped" data-tags="coursework systems">
+          <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+          <div class="card-title">Palindrome & Pattern Finder with Regex</div>
+          <div class="card-desc">Bash script using extended regular expressions with back-references to find 5, 6, and 7-letter palindromes, words containing repeated doubled letters, and words with 3+ instances of doubled characters — all searched against a dictionary word list using grep.</div>
+          <div class="card-tags">
+            <span class="tag">Bash</span>
+            <span class="tag">Regex</span>
+            <span class="tag outline">Pattern Matching</span>
+            <span class="tag outline">Systems</span>
+          </div>
+        </div>
+
+        <div class="project-card taped" data-tags="coursework systems ml">
+          <div class="card-course">COP4521 · Programming Secure, Parallel and Distributed Applications · Fall 2025</div>
+          <div class="card-title">Parallel Prisoner's Dilemma Simulation</div>
+          <div class="card-desc">Parallelized a grid-based Prisoner's Dilemma simulation using Python multiprocessing with domain decomposition and double-buffering. Distributed row chunks across worker processes with shared memory and barriers for synchronization — achieving up to 10x speedup with 16 processes over the sequential baseline.</div>
+          <div class="card-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Multiprocessing</span>
+            <span class="tag outline">Parallel Computing</span>
+            <span class="tag outline">Game Theory</span>
+            <span class="tag outline">Optimization</span>
+          </div>
+        </div>
+
       </div>
     </div>
 
     <div class="divider"></div>
 
-    <!-- ── PERSONAL / SIDE ── -->
+    <!-- PERSONAL -->
     <div class="category-section">
       <div class="category-header">
         <span class="category-label">personal</span>
@@ -641,58 +597,30 @@
       </div>
 
       <div class="project-grid">
-<!--
+
+        <!-- FCC CERTIFICATION CARD -->
         <div class="project-card taped" data-tags="personal web">
-          <div class="card-course">Personal Project</div>
-          <div class="card-title">Language Learning Flashcard App</div>
-          <div class="card-desc">A spaced-repetition flashcard app for learning vocabulary in multiple languages, using a modified SM-2 algorithm to schedule card reviews. Supports custom decks, audio pronunciation via Web Speech API, and streak tracking.</div>
+          <div class="card-course">freeCodeCamp · Legacy Responsive Web Design Certification · 2025</div>
+          <div class="card-title">Responsive Web Design — 5 Certified Projects</div>
+          <div class="card-desc">Completed a certification covering HTML and CSS fundamentals through modern layout techniques. Built five projects demonstrating responsive design, accessibility best practices, and real-world UI patterns.</div>
+          <div class="card-projects-label">Certification Projects</div>
+          <ul class="card-projects-list">
+            <li>Survey Form — accessible, validated HTML form design</li>
+            <li>Tribute Page — semantic HTML structure and typography</li>
+            <li>Technical Documentation Page — multi-section responsive layout</li>
+            <li>Product Landing Page — Flexbox layout with navigation and media</li>
+            <li>Personal Portfolio Webpage — CSS Grid, responsive breakpoints</li>
+          </ul>
           <div class="card-tags">
-            <span class="tag">React</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">localStorage</span>
-            <span class="tag outline">Personal</span>
-          </div>
-          <div class="card-links">
-            <a class="card-link" href="#">GitHub</a>
-            <a class="card-link" href="#">Live</a>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Flexbox</span>
+            <span class="tag">CSS Grid</span>
+            <span class="tag outline">Accessibility</span>
+            <span class="tag outline">Responsive Design</span>
           </div>
         </div>
 
-        <div class="project-card" data-tags="personal ml">
-          <div class="card-course">Exploration</div>
-          <div class="card-title">Spotify Listening Wrapped (Custom)</div>
-          <div class="card-desc">Built my own Spotify analytics dashboard using the Spotify Web API — visualizing top artists, tracks, listening patterns by hour, and audio feature distributions (valence, energy, danceability) across time ranges.</div>
-          <div class="card-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Plotly</span>
-            <span class="tag">Spotify API</span>
-            <span class="tag outline">Data Viz</span>
-          </div>
-          <div class="card-links">
-            <a class="card-link" href="#">GitHub</a>
-          </div>
-        </div>
-
-        <div class="sticky-card" data-tags="personal web" style="transform: rotate(0.8deg);">
-          <div class="sticky-title">✦ This portfolio!</div>
-          <div class="sticky-desc">Designed and built this site from scratch — custom paper aesthetic, torn edges, scrapbook details. HTML/CSS/JS only, no framework.</div>
-        </div>
-
-        <div class="project-card taped" data-tags="personal ml">
-          <div class="card-course">Weekend Project</div>
-          <div class="card-title">Trail Difficulty Predictor</div>
-          <div class="card-desc">Scraped AllTrails data to train a classifier predicting trail difficulty from elevation gain, distance, and surface type. Explored feature importance and used a random forest with 5-fold cross-validation.</div>
-          <div class="card-tags">
-            <span class="tag">Python</span>
-            <span class="tag">scikit-learn</span>
-            <span class="tag">BeautifulSoup</span>
-            <span class="tag outline">ML</span>
-          </div>
-          <div class="card-links">
-            <a class="card-link" href="#">GitHub</a>
-          </div>
-        </div>
--->
       </div>
     </div>
 
@@ -705,11 +633,9 @@
 
 <script>
   function filterCards(category, btn) {
-    // Update active button
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
-    // Filter cards
     document.querySelectorAll('.project-card, .sticky-card').forEach(card => {
       const tags = card.getAttribute('data-tags') || '';
       if (category === 'all' || tags.includes(category)) {
@@ -719,7 +645,6 @@
       }
     });
 
-    // Show/hide empty state per grid
     document.querySelectorAll('.project-grid').forEach(grid => {
       const visible = [...grid.children].some(c => c.style.display !== 'none' && !c.classList.contains('empty-note'));
       let empty = grid.querySelector('.empty-note');
