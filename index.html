@@ -16,17 +16,16 @@
       --green-muted: #6b8f6b;
       --red-stamp: #8b2020;
       --tape: rgba(200,220,200,0.55);
-      --shadow: rgba(0,0,0,0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
 
     body {
       background: #c8bfa8;
       font-family: 'DM Sans', sans-serif;
       color: var(--ink);
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     body::before {
@@ -38,6 +37,47 @@
       opacity: 0.4;
     }
 
+    /* NAV */
+    nav {
+      background: var(--green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--paper);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(245,240,232,0.65);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      display: block;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--paper); }
+    .nav-links a.active {
+      color: var(--paper);
+      border-bottom: 2px solid var(--paper);
+      background: rgba(255,255,255,0.07);
+    }
+
+    /* PAGE SHELL */
     .page {
       max-width: 860px;
       margin: 3rem auto;
@@ -47,71 +87,38 @@
     }
 
     .torn-top {
-      width: 100%;
-      height: 40px;
+      width: 100%; height: 40px;
       background: var(--paper);
       clip-path: polygon(0% 100%, 1% 20%, 2% 80%, 4% 10%, 6% 70%, 8% 30%, 10% 85%, 12% 15%, 14% 75%, 16% 40%, 18% 90%, 20% 20%, 22% 65%, 24% 10%, 26% 80%, 28% 35%, 30% 90%, 32% 25%, 34% 70%, 36% 15%, 38% 80%, 40% 30%, 42% 75%, 44% 20%, 46% 85%, 48% 10%, 50% 70%, 52% 30%, 54% 90%, 56% 15%, 58% 75%, 60% 25%, 62% 80%, 64% 20%, 66% 70%, 68% 35%, 70% 85%, 72% 10%, 74% 75%, 76% 30%, 78% 80%, 80% 20%, 82% 65%, 84% 15%, 86% 75%, 88% 30%, 90% 85%, 92% 20%, 94% 70%, 96% 25%, 98% 80%, 100% 40%, 100% 100%);
       margin-top: -38px;
     }
 
     .torn-bottom {
-      width: 100%;
-      height: 40px;
+      width: 100%; height: 40px;
       background: var(--paper);
       clip-path: polygon(0% 0%, 1% 80%, 2% 20%, 4% 90%, 6% 30%, 8% 70%, 10% 15%, 12% 85%, 14% 25%, 16% 60%, 18% 10%, 20% 80%, 22% 35%, 24% 90%, 26% 20%, 28% 65%, 30% 10%, 32% 75%, 34% 30%, 36% 85%, 38% 20%, 40% 70%, 42% 25%, 44% 80%, 46% 15%, 48% 90%, 50% 30%, 52% 70%, 54% 10%, 56% 85%, 58% 25%, 60% 75%, 62% 20%, 64% 80%, 66% 30%, 68% 65%, 70% 15%, 72% 90%, 74% 25%, 76% 70%, 78% 20%, 80% 80%, 82% 35%, 84% 85%, 86% 25%, 88% 70%, 90% 15%, 92% 80%, 94% 30%, 96% 75%, 98% 20%, 100% 60%, 100% 0%);
       margin-bottom: -38px;
     }
 
     .page-inner {
-      padding: 4rem 5rem;
+      padding: 0 5rem 4rem;
       position: relative;
     }
 
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--green);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.8rem 2rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--paper);
-      text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: rgba(245,240,232,0.75);
-      text-decoration: none;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--paper); }
+    /* TAB PANELS */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    /* HERO */
+    /* ── HERO ─────────────────────────────── */
     .hero {
       position: relative;
       padding: 4rem 0 3rem;
-      border-bottom: 1.5px solid var(--paper-darker);
     }
-
     .ruled-lines {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: repeating-linear-gradient(transparent, transparent 31px, #d4c9b0 31px, #d4c9b0 32px);
       opacity: 0.5;
     }
-
     .stamp {
       position: absolute;
       border: 3px solid var(--red-stamp);
@@ -123,8 +130,7 @@
       padding: 0.4rem 0.8rem;
       opacity: 0.7;
       transform: rotate(-12deg);
-      top: 1rem;
-      right: 0;
+      top: 1rem; right: 0;
       text-align: center;
     }
     .stamp::before {
@@ -133,377 +139,179 @@
       inset: 3px;
       border: 1px solid var(--red-stamp);
     }
-
     .hero-inner { position: relative; z-index: 2; }
-
-    .hero-label {
-      font-family: 'Caveat', cursive;
-      font-size: 1rem;
-      color: var(--green-muted);
-      margin-bottom: 0.5rem;
-    }
-
+    .hero-label { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--green-muted); margin-bottom: 0.5rem; }
     .hero-name {
       font-family: 'Playfair Display', serif;
       font-size: clamp(3.5rem, 9vw, 6.5rem);
-      font-weight: 900;
-      line-height: 0.95;
-      color: var(--ink);
-      letter-spacing: -0.02em;
+      font-weight: 900; line-height: 0.95;
+      color: var(--ink); letter-spacing: -0.02em;
       margin-bottom: 1.5rem;
     }
     .hero-name em { font-style: italic; color: var(--green); }
-
-    .hero-tagline {
-      font-size: 1rem;
-      font-weight: 300;
-      color: #555;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--green);
-      max-width: 480px;
-      line-height: 1.5;
-    }
-
-    .scribble-underline {
-      display: inline-block;
-      position: relative;
-    }
-    .scribble-underline::after {
-      content: '';
-      position: absolute;
-      bottom: -3px; left: 0; right: 0;
-      height: 3px;
-      background: var(--green);
-      border-radius: 2px;
-      transform: rotate(-0.5deg);
-    }
-
+    .hero-tagline { font-size: 1rem; font-weight: 300; color: #555; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
     .postit {
-      position: absolute;
-      right: -1rem;
-      top: 50%;
+      position: absolute; right: -1rem; top: 50%;
       transform: translateY(-50%) rotate(3deg);
-      background: #d4e8c2;
-      width: 140px;
-      padding: 1rem;
+      background: #d4e8c2; width: 140px; padding: 1rem;
       box-shadow: 3px 3px 8px rgba(0,0,0,0.15);
-      font-family: 'Caveat', cursive;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: #2a3a2a;
+      font-family: 'Caveat', cursive; font-size: 0.9rem; line-height: 1.5; color: #2a3a2a;
     }
-    .postit::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 6px;
-      background: rgba(0,0,0,0.07);
-    }
+    .postit::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: rgba(0,0,0,0.07); }
 
-    /* SECTIONS */
-    .section {
-      padding: 3.5rem 0;
-      border-bottom: 1.5px solid var(--paper-darker);
-      position: relative;
-    }
-    .section:last-child { border-bottom: none; }
+    /* ── SHARED SECTION STYLES ────────────── */
+    .section-wrap { padding: 3.5rem 0; }
 
     .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
+      display: flex; align-items: baseline; gap: 1rem;
+      margin-bottom: 2rem; flex-wrap: wrap;
     }
+    .section-num { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--green-muted); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--ink); }
+    .section-line { flex: 1; height: 1.5px; background: linear-gradient(to right, var(--ink), transparent); opacity: 0.2; min-width: 20px; }
+    .annotation { font-family: 'Caveat', cursive; font-size: 0.95rem; color: var(--green); transform: rotate(-1.5deg); display: inline-block; opacity: 0.8; }
 
-    .section-num {
-      font-family: 'Caveat', cursive;
-      font-size: 1.1rem;
-      color: var(--green-muted);
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .section-line {
-      flex: 1;
-      height: 1.5px;
-      background: linear-gradient(to right, var(--ink), transparent);
-      opacity: 0.2;
-      min-width: 20px;
-    }
-
-    .annotation {
-      font-family: 'Caveat', cursive;
-      font-size: 0.95rem;
-      color: var(--green);
-      transform: rotate(-1.5deg);
-      display: inline-block;
-      opacity: 0.8;
-    }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 260px;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      font-size: 1rem;
-      line-height: 1.85;
-      color: #333;
-      margin-bottom: 1rem;
-    }
-    .about-text strong {
-      font-weight: 500;
-      border-bottom: 1.5px solid var(--green);
-    }
-
+    /* ── ABOUT ────────────────────────────── */
+    .about-grid { display: grid; grid-template-columns: 1fr 260px; gap: 3rem; align-items: start; }
+    .about-text p { font-size: 1rem; line-height: 1.85; color: #333; margin-bottom: 1rem; }
+    .about-text strong { font-weight: 500; border-bottom: 1.5px solid var(--green); }
     .clipping {
-      background: white;
-      padding: 1.5rem;
-      position: relative;
-      box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
-      transform: rotate(1.5deg);
+      background: white; padding: 1.5rem; position: relative;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.1); transform: rotate(1.5deg);
     }
     .clipping::before {
-      content: '';
-      position: absolute;
-      top: -10px; left: 50%;
-      transform: translateX(-50%);
-      width: 60px; height: 20px;
-      background: var(--tape);
-      border: 1px solid rgba(150,190,150,0.4);
+      content: ''; position: absolute; top: -10px; left: 50%;
+      transform: translateX(-50%); width: 60px; height: 20px;
+      background: var(--tape); border: 1px solid rgba(150,190,150,0.4);
     }
-
-    .clipping-label {
-      font-family: 'Caveat', cursive;
-      font-size: 0.75rem;
-      color: var(--green-muted);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
+    .clipping-label { font-family: 'Caveat', cursive; font-size: 0.75rem; color: var(--green-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
     .clipping-list { list-style: none; }
-    .clipping-list li {
-      font-size: 0.85rem;
-      color: #444;
-      padding: 0.4rem 0;
-      border-bottom: 1px dashed #ddd;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
+    .clipping-list li { font-size: 0.85rem; color: #444; padding: 0.4rem 0; border-bottom: 1px dashed #ddd; display: flex; align-items: center; gap: 0.5rem; }
     .clipping-list li:last-child { border-bottom: none; }
     .clipping-list li::before { content: '✦'; color: var(--green); font-size: 0.6rem; flex-shrink: 0; }
 
-    /* WORK */
+    /* ── WORK ─────────────────────────────── */
     .projects { display: flex; flex-direction: column; gap: 2rem; }
-
     .project-card {
-      display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-      padding: 1.5rem;
-      background: white;
-      box-shadow: 2px 3px 12px rgba(0,0,0,0.08);
-      position: relative;
+      display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem;
+      align-items: start; padding: 1.5rem; background: white;
+      box-shadow: 2px 3px 12px rgba(0,0,0,0.08); position: relative;
       transition: box-shadow 0.2s;
     }
     .project-card:hover { box-shadow: 4px 6px 20px rgba(0,0,0,0.14); }
     .project-card:nth-child(odd) { transform: rotate(-0.4deg); }
     .project-card:nth-child(even) { transform: rotate(0.3deg); }
-
     .project-card::before {
-      content: '';
-      position: absolute;
-      top: -10px; left: 20px;
-      width: 55px; height: 20px;
-      background: var(--tape);
+      content: ''; position: absolute; top: -10px; left: 20px;
+      width: 55px; height: 20px; background: var(--tape);
       border: 1px solid rgba(150,190,150,0.4);
     }
-
-    .project-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 3rem;
-      font-weight: 900;
-      font-style: italic;
-      color: var(--paper-darker);
-      line-height: 1;
-      text-align: center;
-    }
-
-    .project-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 0.4rem;
-    }
-
-    .project-desc {
-      font-size: 0.9rem;
-      color: #555;
-      line-height: 1.7;
-      margin-bottom: 0.75rem;
-    }
-
+    .project-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; font-style: italic; color: var(--paper-darker); line-height: 1; text-align: center; }
+    .project-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
+    .project-desc { font-size: 0.9rem; color: #555; line-height: 1.7; margin-bottom: 0.75rem; }
     .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      background: var(--green);
-      color: var(--paper);
-    }
+    .tag { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; background: var(--green); color: var(--paper); }
+    .tag.outline { background: transparent; border: 1.5px solid var(--paper-darker); color: #777; }
+    .videos-soon { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--green-muted); text-align: center; padding: 1rem 0 0; }
 
-    .videos-soon {
-      font-family: 'Caveat', cursive;
-      font-size: 1rem;
-      color: var(--green-muted);
-      text-align: center;
-      padding: 1rem 0 0;
-    }
-
-    /* SKILLS */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-    }
-    .skill-item {
-      font-size: 0.85rem;
-      color: #444;
-      padding: 0.5rem 0.75rem;
-      border-left: 2.5px solid var(--green);
-      background: rgba(45,74,45,0.04);
-      transition: background 0.15s;
-    }
+    /* ── SKILLS ───────────────────────────── */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .skill-item { font-size: 0.85rem; color: #444; padding: 0.5rem 0.75rem; border-left: 2.5px solid var(--green); background: rgba(45,74,45,0.04); transition: background 0.15s; }
     .skill-item:hover { background: rgba(45,74,45,0.09); }
 
-    /* CONTACT */
-    .contact-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .contact-text {
-      font-size: 1rem;
-      line-height: 1.8;
-      color: #444;
-      margin-bottom: 1.5rem;
-    }
-
-    .contact-email {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--green);
-      text-decoration: none;
-      border-bottom: 1.5px solid var(--green);
-      padding-bottom: 2px;
-      transition: opacity 0.2s;
-    }
-    .contact-email:hover { opacity: 0.7; }
-
-    .social-card {
-      background: white;
-      padding: 1.5rem;
-      box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
-      transform: rotate(1deg);
-      position: relative;
-    }
-    .social-card::before {
-      content: '';
-      position: absolute;
-      top: -10px; right: 20px;
-      width: 55px; height: 20px;
-      background: var(--tape);
-      border: 1px solid rgba(150,190,150,0.4);
-    }
-    .social-card-title {
-      font-family: 'Caveat', cursive;
-      font-size: 0.85rem;
-      color: var(--green-muted);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
+    /* ── CONTACT ──────────────────────────── */
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-text { font-size: 1rem; line-height: 1.8; color: #444; margin-bottom: 1.5rem; }
+    .social-card { background: white; padding: 1.5rem; box-shadow: 2px 3px 10px rgba(0,0,0,0.08); transform: rotate(1deg); position: relative; }
+    .social-card::before { content: ''; position: absolute; top: -10px; right: 20px; width: 55px; height: 20px; background: var(--tape); border: 1px solid rgba(150,190,150,0.4); }
+    .social-card-title { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--green-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
     .social-links { display: flex; flex-direction: column; gap: 0.5rem; }
-    .social-link {
-      font-size: 0.9rem;
-      color: var(--ink);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.4rem 0;
-      border-bottom: 1px dashed #ddd;
-      transition: color 0.2s;
-    }
+    .social-link { font-size: 0.9rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; border-bottom: 1px dashed #ddd; transition: color 0.2s; }
     .social-link:last-child { border-bottom: none; }
     .social-link:hover { color: var(--green); }
     .social-link::before { content: '→'; color: var(--green); font-size: 0.8rem; }
 
-    .corner-fold {
-      position: absolute;
-      bottom: 0; right: 0;
-      width: 0; height: 0;
-      border-style: solid;
-      border-width: 0 0 40px 40px;
-      border-color: transparent transparent var(--paper-darker) transparent;
+    /* ── ALL PROJECTS PAGE ────────────────── */
+    .projects-page-header {
+      position: relative;
+      padding: 4rem 0 3rem;
+      border-bottom: 1.5px solid var(--paper-darker);
+      margin-bottom: 3rem;
     }
+    .breadcrumb { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--green-muted); margin-bottom: 0.5rem; cursor: pointer; }
+    .breadcrumb:hover { color: var(--green); }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900; line-height: 0.95; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .page-title em { font-style: italic; color: var(--green); }
+    .page-subtitle { font-size: 0.9rem; font-weight: 300; color: #666; letter-spacing: 0.15em; text-transform: uppercase; }
 
-    .footer {
-      background: var(--green);
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      color: rgba(245,240,232,0.5);
-      text-transform: uppercase;
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; align-items: center; }
+    .filter-label { font-family: 'Caveat', cursive; font-size: 0.95rem; color: var(--green-muted); margin-right: 0.5rem; }
+    .filter-btn {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; border: 1.5px solid var(--paper-darker);
+      background: transparent; color: #777; cursor: pointer;
+      transition: all 0.15s; font-family: 'DM Sans', sans-serif;
     }
+    .filter-btn:hover, .filter-btn.active { background: var(--green); border-color: var(--green); color: var(--paper); }
+
+    .category-section { margin-bottom: 3rem; }
+    .category-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .category-label { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--green-muted); letter-spacing: 0.2em; text-transform: uppercase; background: var(--paper-dark); padding: 0.2rem 0.7rem; transform: rotate(-0.5deg); display: inline-block; }
+    .category-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); }
+    .category-line { flex: 1; height: 1.5px; background: linear-gradient(to right, var(--ink), transparent); opacity: 0.15; min-width: 20px; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; align-items: start; }
+
+    .pcard {
+      background: white; padding: 1.4rem 1.5rem; position: relative;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.07);
+      transition: box-shadow 0.2s, transform 0.2s;
+      border-left: 3px solid var(--green);
+    }
+    .pcard:hover { box-shadow: 4px 6px 18px rgba(0,0,0,0.13); transform: translateY(-2px) rotate(0deg) !important; }
+    .pcard:nth-child(4n+1) { transform: rotate(-0.3deg); }
+    .pcard:nth-child(4n+2) { transform: rotate(0.4deg); }
+    .pcard:nth-child(4n+3) { transform: rotate(-0.2deg); }
+    .pcard:nth-child(4n+4) { transform: rotate(0.3deg); }
+    .pcard::before { content: ''; position: absolute; top: -10px; left: 18px; width: 50px; height: 18px; background: var(--tape); border: 1px solid rgba(150,190,150,0.4); }
+
+    .card-course { font-family: 'Caveat', cursive; font-size: 0.8rem; color: var(--green-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.3; }
+    .card-desc { font-size: 0.82rem; color: #555; line-height: 1.7; margin-bottom: 0.85rem; }
+    .card-projects-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #999; margin-bottom: 0.4rem; }
+    .card-projects-list { list-style: none; margin-bottom: 0.85rem; }
+    .card-projects-list li { font-size: 0.78rem; color: #555; line-height: 1.6; padding-left: 0.9rem; position: relative; }
+    .card-projects-list li::before { content: '–'; position: absolute; left: 0; color: var(--green); }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+    .divider { height: 1.5px; background: linear-gradient(to right, transparent, var(--paper-darker), transparent); margin: 2.5rem 0; }
+
+    .empty-note { grid-column: 1 / -1; text-align: center; padding: 2rem; font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--green-muted); border: 1.5px dashed var(--paper-darker); }
+
+    /* ── SHARED FOOTER ────────────────────── */
+    .corner-fold { position: absolute; bottom: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 0 40px 40px; border-color: transparent transparent var(--paper-darker) transparent; }
+    .footer { background: var(--green); text-align: center; padding: 1.5rem; font-size: 0.75rem; letter-spacing: 0.15em; color: rgba(245,240,232,0.5); text-transform: uppercase; }
 
     @media (max-width: 700px) {
-      .page-inner { padding: 2rem 1.5rem; }
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-inner { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .page-inner { padding: 0 1.5rem 2rem; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; }
+      .skills-grid, .project-grid { grid-template-columns: repeat(2, 1fr); }
       .postit { display: none; }
       nav { padding: 0.8rem 1rem; }
-      .nav-links { gap: 1rem; }
+      .nav-links a { padding: 0.5rem 0.65rem; font-size: 0.7rem; }
     }
   </style>
 </head>
 <body>
 
 <nav>
-  <a href="#" class="nav-logo">Olivia Reiter</a>
+  <span class="nav-logo" onclick="showTab('home')">Olivia Reiter</span>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" id="tab-about"   onclick="showTab('about');    return false;">About</a></li>
+    <li><a href="#" id="tab-work"    onclick="showTab('work');     return false;">Work</a></li>
+    <li><a href="#" id="tab-projects"onclick="showTab('projects'); return false;">All Projects</a></li>
+    <li><a href="#" id="tab-skills"  onclick="showTab('skills');   return false;">Skills</a></li>
+    <li><a href="#" id="tab-contact" onclick="showTab('contact');  return false;">Contact</a></li>
   </ul>
 </nav>
 
@@ -511,170 +319,274 @@
   <div class="torn-top"></div>
   <div class="page-inner">
 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="ruled-lines"></div>
-      <div class="stamp">Portfolio<br>2026</div>
-      <div class="hero-inner">
-        <div class="hero-label">✦ hello, I'm</div>
-        <h1 class="hero-name">Olivia<br><em>Reiter</em></h1>
-        <div class="hero-tagline">Computer Science · Florida State University</div>
-      </div>
-      <div class="postit">open to internships &amp; cool projects ✦</div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title">About Me</h2>
-        <span class="annotation">the basics →</span>
-        <div class="section-line"></div>
-      </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>I'm a CS student at FSU, currently contributing to <strong>research</strong> and leading a <strong>freelance full-stack development</strong> project creating a custom charm builder for e-commerce.</p>
-          <p>I'm interested in the development of AI and ML and how to use them effectively yet responsibly.</p>
-          <p>Outside of computer science, you'll find me listening to music in various languages, traveling, or exploring the great outdoors.</p>
+    <!-- ═══════════════ HOME ═══════════════ -->
+    <div class="tab-panel active" id="panel-home">
+      <div class="hero">
+        <div class="ruled-lines"></div>
+        <div class="stamp">Portfolio<br>2026</div>
+        <div class="hero-inner">
+          <div class="hero-label">✦ hello, I'm</div>
+          <h1 class="hero-name">Olivia<br><em>Reiter</em></h1>
+          <div class="hero-tagline">Computer Science · Florida State University</div>
         </div>
-        <div class="clipping">
-          <div class="clipping-label">At a glance</div>
-          <ul class="clipping-list">
-            <li>FSU Computer Science</li>
-            <li>Full-Stack Development</li>
-            <li>MakeX Research Lab</li>
-            <li>Responsible AI</li>
-            <li>Tallahassee, FL</li>
-          </ul>
+        <div class="postit">open to internships &amp; cool projects ✦</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ ABOUT ══════════════ -->
+    <div class="tab-panel" id="panel-about">
+      <div class="section-wrap">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title">About Me</h2>
+          <span class="annotation">the basics →</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I'm a CS student at FSU, currently contributing to <strong>research</strong> and leading a <strong>freelance full-stack development</strong> project creating a custom charm builder for e-commerce.</p>
+            <p>I'm interested in the development of AI and ML and how to use them effectively yet responsibly.</p>
+            <p>Outside of computer science, you'll find me listening to music in various languages, traveling, or exploring the great outdoors.</p>
+          </div>
+          <div class="clipping">
+            <div class="clipping-label">At a glance</div>
+            <ul class="clipping-list">
+              <li>FSU Computer Science</li>
+              <li>Full-Stack Development</li>
+              <li>MakeX Research Lab</li>
+              <li>Responsible AI</li>
+              <li>Tallahassee, FL</li>
+            </ul>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- WORK -->
-    <section class="section" id="work">
-      <div class="section-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title">Selected Work</h2>
-        <div class="section-line"></div>
+    <!-- ═══════════════ WORK ═══════════════ -->
+    <div class="tab-panel" id="panel-work">
+      <div class="section-wrap">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Selected Work</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="projects">
+
+          <div class="project-card">
+            <div class="project-num">01</div>
+            <div>
+              <div class="project-title">F1 Race Winner Predictor</div>
+              <div class="project-desc">A predictive analytics platform simulating 2026 Formula 1 race outcomes using historical performance data, real-time weather forecasts, and new hybrid power unit regulations. Built with <strong>FastAPI</strong> and <strong>PostgreSQL</strong>, featuring an ML pipeline with regression models to forecast win probabilities based on tire compounds and pit-stop strategies.</div>
+              <div class="project-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Machine Learning</span><span class="tag">Capstone</span></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-num">02</div>
+            <div>
+              <div class="project-title">Fraudulent Sales Detection System</div>
+              <div class="project-desc">A Temporal Graph Network that detects counterfeit products and fraudulent e-commerce trends by identifying evolving review patterns missed by static systems. Built with <strong>Python</strong> and <strong>PyTorch</strong>, featuring an NLP pipeline with TF-IDF and logistic regression — achieving 60.91% accuracy versus a 34.58% static baseline.</div>
+              <div class="project-tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">NLP</span><span class="tag">Graph Networks</span><span class="tag">Database Systems</span></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-num">03</div>
+            <div>
+              <div class="project-title">Patient Management System</div>
+              <div class="project-desc">A <strong>full-stack</strong> healthcare administration app managing synchronized records for patients, physicians, and appointments across web and desktop interfaces. Built with <strong>C#</strong> and <strong>.NET</strong> using a RESTful API, Entity Framework for persistence, and a MAUI frontend with MVVM architecture — featuring real-time appointment conflict detection via LINQ.</div>
+              <div class="project-tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">MAUI</span><span class="tag">Entity Framework</span><span class="tag">Full Stack</span></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-num">04</div>
+            <div>
+              <div class="project-title">Charm Builder — Freelance</div>
+              <div class="project-desc">An interactive product customizer letting customers build personalized charm necklaces via drag-and-drop with real-time visual preview and dynamic pricing. Built with <strong>React</strong> and <strong>Flask</strong>, featuring React DnD for placement, PostgreSQL for product data, and URL-based state persistence to preserve designs across sessions.</div>
+              <div class="project-tags"><span class="tag">React</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">Full Stack</span><span class="tag">Freelance</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="videos-soon">✦ project videos &amp; demos coming soon ✦</div>
       </div>
-      <div class="projects">
+    </div>
 
-        <div class="project-card">
-          <div class="project-num">01</div>
+    <!-- ═══════════════ ALL PROJECTS ════════ -->
+    <div class="tab-panel" id="panel-projects">
+      <div class="projects-page-header">
+        <div class="ruled-lines"></div>
+        <div class="stamp">class<br>projects</div>
+        <div style="position:relative;z-index:2;">
+          <div class="breadcrumb" onclick="showTab('home')">← home</div>
+          <h1 class="page-title">All<br><em>Projects</em></h1>
+          <div class="page-subtitle">Coursework · Side Projects</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <span class="filter-label">filter by →</span>
+        <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+        <button class="filter-btn" onclick="filterCards('coursework', this)">Coursework</button>
+        <button class="filter-btn" onclick="filterCards('personal', this)">Personal</button>
+        <button class="filter-btn" onclick="filterCards('web', this)">Web</button>
+        <button class="filter-btn" onclick="filterCards('ml', this)">ML / Data</button>
+        <button class="filter-btn" onclick="filterCards('systems', this)">Systems</button>
+      </div>
+
+      <div class="category-section">
+        <div class="category-header">
+          <span class="category-label">coursework</span>
+          <h2 class="category-title">Class Projects</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="project-grid" id="coursework-grid">
+
+          <div class="pcard" data-tags="coursework web systems">
+            <div class="card-course">COP 4521 · Secure, Parallel and Distributed Applications · Fall 2025</div>
+            <div class="card-title">Baking Contest Management System</div>
+            <div class="card-desc">A full-stack Flask web app with session-based login, Fernet encryption for sensitive user data, and role-based access control across three security levels. Features client-side JS validation, a SQLite backend, and views for managing users, contest entries, and results — with protected routes enforcing permissions per user level.</div>
+            <div class="card-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">JavaScript</span><span class="tag">Encryption</span><span class="tag outline">Full Stack</span></div>
+          </div>
+
+          <div class="pcard" data-tags="coursework systems">
+            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+            <div class="card-title">Euclidean GCD in x86-64 Assembly</div>
+            <div class="card-desc">Command-line program implementing the Euclidean GCD algorithm in x86-64 NASM assembly. Takes two integers as arguments and returns their greatest common divisor via repeated division — manually handling argument parsing, integer I/O, and register management across multiple linked assembly modules.</div>
+            <div class="card-tags"><span class="tag">x86-64 Assembly</span><span class="tag">NASM</span><span class="tag outline">Algorithms</span><span class="tag outline">Systems</span></div>
+          </div>
+
+          <div class="pcard" data-tags="coursework systems">
+            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+            <div class="card-title">Flex Lexer for a Toy Language</div>
+            <div class="card-desc">A lexical analyzer built with Flex that tokenizes a custom programming language — recognizing keywords, punctuation, and identifiers, and printing each token with its line number. Implements the first stage of a compiler pipeline: scanning raw source text into a labeled token stream.</div>
+            <div class="card-tags"><span class="tag">Flex</span><span class="tag">C</span><span class="tag outline">Compilers</span><span class="tag outline">Systems</span></div>
+          </div>
+
+          <div class="pcard" data-tags="coursework systems">
+            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+            <div class="card-title">Random Order Generator: C++ vs Racket</div>
+            <div class="card-desc">The same random order generator implemented in both C++ and Racket — comparing imperative and functional programming paradigms side by side. Randomly combines actors, actions, and items into orders until a sentinel value terminates the loop, printing "EPSILON" to signal the end.</div>
+            <div class="card-tags"><span class="tag">C++</span><span class="tag">Racket</span><span class="tag outline">Functional</span><span class="tag outline">Comparative</span></div>
+          </div>
+
+          <div class="pcard" data-tags="coursework systems">
+            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+            <div class="card-title">Recursive Descent Parser with Parse Tree Visualization</div>
+            <div class="card-desc">Extended a recursive descent parser in C for a toy calculator language — adding support for goto and location statements — and outputting Graphviz digraph code to render visual parse trees. Demonstrates formal grammar implementation and compiler front-end design.</div>
+            <div class="card-tags"><span class="tag">C</span><span class="tag">Flex</span><span class="tag">Graphviz</span><span class="tag outline">Compilers</span><span class="tag outline">Parsing</span></div>
+          </div>
+
+          <div class="pcard" data-tags="coursework systems">
+            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+            <div class="card-title">Pollard's Rho Factorization: Four Languages</div>
+            <div class="card-desc">Knuth's Algorithm B for Pollard's Rho prime factorization implemented in four languages — C (with GMP), Gauche Scheme, Go, and OCaml (with Zarith) — comparing imperative, functional, and concurrent paradigms applied to the same number theory algorithm.</div>
+            <div class="card-tags"><span class="tag">C</span><span class="tag">Scheme</span><span class="tag">Go</span><span class="tag">OCaml</span><span class="tag outline">Number Theory</span><span class="tag outline">Comparative</span></div>
+          </div>
+
+          <div class="pcard" data-tags="coursework systems">
+            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
+            <div class="card-title">Palindrome &amp; Pattern Finder with Regex</div>
+            <div class="card-desc">Bash script using extended regular expressions with back-references to find 5, 6, and 7-letter palindromes, words containing repeated doubled letters, and words with 3+ instances of doubled characters — all searched against a dictionary word list using grep.</div>
+            <div class="card-tags"><span class="tag">Bash</span><span class="tag">Regex</span><span class="tag outline">Pattern Matching</span><span class="tag outline">Systems</span></div>
+          </div>
+
+          <div class="pcard" data-tags="coursework systems ml">
+            <div class="card-course">COP4521 · Secure, Parallel and Distributed Applications · Fall 2025</div>
+            <div class="card-title">Parallel Prisoner's Dilemma Simulation</div>
+            <div class="card-desc">Parallelized a grid-based Prisoner's Dilemma simulation using Python multiprocessing with domain decomposition and double-buffering. Distributed row chunks across worker processes with shared memory and barriers for synchronization — achieving up to 10x speedup with 16 processes over the sequential baseline.</div>
+            <div class="card-tags"><span class="tag">Python</span><span class="tag">Multiprocessing</span><span class="tag outline">Parallel Computing</span><span class="tag outline">Game Theory</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="category-section">
+        <div class="category-header">
+          <span class="category-label">personal</span>
+          <h2 class="category-title">Side Projects &amp; Experiments</h2>
+          <div class="category-line"></div>
+        </div>
+        <div class="project-grid" id="personal-grid">
+
+          <div class="pcard" data-tags="personal web">
+            <div class="card-course">freeCodeCamp · Legacy Responsive Web Design Certification · 2025</div>
+            <div class="card-title">Responsive Web Design — 5 Certified Projects</div>
+            <div class="card-desc">Completed a certification covering HTML and CSS fundamentals through modern layout techniques. Built five projects demonstrating responsive design, accessibility best practices, and real-world UI patterns.</div>
+            <div class="card-projects-label">Certification Projects</div>
+            <ul class="card-projects-list">
+              <li>Survey Form — accessible, validated HTML form design</li>
+              <li>Tribute Page — semantic HTML structure and typography</li>
+              <li>Technical Documentation Page — multi-section responsive layout</li>
+              <li>Product Landing Page — Flexbox layout with navigation and media</li>
+              <li>Personal Portfolio Webpage — CSS Grid, responsive breakpoints</li>
+            </ul>
+            <div class="card-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Flexbox</span><span class="tag">CSS Grid</span><span class="tag outline">Accessibility</span><span class="tag outline">Responsive Design</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SKILLS ═════════════ -->
+    <div class="tab-panel" id="panel-skills">
+      <div class="section-wrap">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Skills</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-item">C++</div>
+          <div class="skill-item">C</div>
+          <div class="skill-item">SQLite</div>
+          <div class="skill-item">Assembly (x86-64)</div>
+          <div class="skill-item">Parallel Computing</div>
+          <div class="skill-item">HTML / CSS</div>
+          <div class="skill-item">JavaScript</div>
+          <div class="skill-item">React</div>
+          <div class="skill-item">Python</div>
+          <div class="skill-item">C# / .NET</div>
+          <div class="skill-item">Flask</div>
+          <div class="skill-item">FastAPI</div>
+          <div class="skill-item">Node.js</div>
+          <div class="skill-item">PostgreSQL</div>
+          <div class="skill-item">PyTorch</div>
+          <div class="skill-item">Machine Learning</div>
+          <div class="skill-item">NLP</div>
+          <div class="skill-item">Full Stack Dev</div>
+          <div class="skill-item">Git / GitHub</div>
+          <div class="skill-item">Figma</div>
+          <div class="skill-item">Go</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ CONTACT ════════════ -->
+    <div class="tab-panel" id="panel-contact">
+      <div class="section-wrap">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Get in Touch</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="contact-inner">
           <div>
-            <div class="project-title">F1 Race Winner Predictor</div>
-            <div class="project-desc">A predictive analytics platform simulating 2026 Formula 1 race outcomes using historical performance data, real-time weather forecasts, and new hybrid power unit regulations. Built with <strong>FastAPI</strong> and <strong>PostgreSQL</strong>, featuring an ML pipeline with regression models to forecast win probabilities based on tire compounds and pit-stop strategies.</div>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Machine Learning</span>
-              <span class="tag">Capstone</span>
+            <p class="contact-text">I'm always open to new opportunities, collaborations, and conversations. Check out my work on GitHub or connect with me on LinkedIn!</p>
+          </div>
+          <div class="social-card">
+            <div class="social-card-title">Find me here</div>
+            <div class="social-links">
+              <a class="social-link" href="https://github.com/or22a">GitHub</a>
+              <a class="social-link" href="https://www.linkedin.com/in/olivia-reiter/">LinkedIn</a>
             </div>
           </div>
         </div>
-
-        <div class="project-card">
-          <div class="project-num">02</div>
-          <div>
-            <div class="project-title">Fraudulent Sales Detection System</div>
-            <div class="project-desc">A Temporal Graph Network that detects counterfeit products and fraudulent e-commerce trends by identifying evolving review patterns missed by static systems. Built with <strong>Python</strong> and <strong>PyTorch</strong>, featuring an NLP pipeline with TF-IDF and logistic regression — achieving 60.91% accuracy versus a 34.58% static baseline.</div>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">PyTorch</span>
-              <span class="tag">NLP</span>
-              <span class="tag">Graph Networks</span>
-              <span class="tag">Database Systems</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-num">03</div>
-          <div>
-            <div class="project-title">Patient Management System</div>
-            <div class="project-desc">A <strong>full-stack</strong> healthcare administration app managing synchronized records for patients, physicians, and appointments across web and desktop interfaces. Built with <strong>C#</strong> and <strong>.NET</strong> using a <strong>RESTful API</strong>, Entity Framework for persistence, and a MAUI frontend with MVVM architecture — featuring real-time appointment conflict detection via LINQ.</div>
-            <div class="project-tags">
-              <span class="tag">C#</span>
-              <span class="tag">.NET</span>
-              <span class="tag">MAUI</span>
-              <span class="tag">Entity Framework</span>
-              <span class="tag">Full Stack</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-num">04</div>
-          <div>
-            <div class="project-title">Charm Builder — Freelance</div>
-            <div class="project-desc">An interactive product customizer letting customers build personalized charm necklaces via drag-and-drop with real-time visual preview and dynamic pricing. Built with <strong>React</strong> and <strong>Flask</strong>, featuring <strong>React DnD</strong> for placement, <strong>PostgreSQL</strong> for product data, and URL-based state persistence to preserve designs across sessions.</div>
-            <div class="project-tags">
-              <span class="tag">React</span>
-              <span class="tag">Flask</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Full Stack</span>
-              <span class="tag">Freelance</span>
-            </div>
-          </div>
-        </div>
-
       </div>
-      <div class="videos-soon">✦ project videos &amp; demos coming soon ✦</div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="section-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title">Skills</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-item">C++</div>
-        <div class="skill-item">C</div>
-        <div class="skill-item">SQLite</div>
-        <div class="skill-item">Assembly(x86-64)</div>
-        <div class="skill-item">Parallel Computing</div>
-        <div class="skill-item">HTML / CSS</div>
-        <div class="skill-item">JavaScript</div>
-        <div class="skill-item">React</div>
-        <div class="skill-item">Python</div>
-        <div class="skill-item">C# / .NET</div>
-        <div class="skill-item">Flask</div>
-        <div class="skill-item">FastAPI</div>
-        <div class="skill-item">Node.js</div>
-        <div class="skill-item">PostgreSQL</div>
-        <div class="skill-item">PyTorch</div>
-        <div class="skill-item">Machine Learning</div>
-        <div class="skill-item">NLP</div>
-        <div class="skill-item">Full Stack Dev</div>
-        <div class="skill-item">Git / GitHub</div>
-        <div class="skill-item">Figma</div>
-        <div class="skill-item">Go</div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="section-header">
-        <span class="section-num">04</span>
-        <h2 class="section-title">Get in Touch</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="contact-inner">
-        <div>
-          <p class="contact-text">I'm always open to new opportunities, collaborations, and conversations. Check out my work on GitHub or connect with me on LinkedIn!</p>
-        </div>
-        <div class="social-card">
-          <div class="social-card-title">Find me here</div>
-          <div class="social-links">
-            <a class="social-link" href="https://github.com/or22a">GitHub</a>
-            <a class="social-link" href="https://www.linkedin.com/in/olivia-reiter/">LinkedIn</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <div class="corner-fold"></div>
   </div>
@@ -682,6 +594,38 @@
 </div>
 
 <div class="footer">© 2026 Olivia Reiter</div>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    var tab = document.getElementById('tab-' + name);
+    if (tab) tab.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterCards(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pcard').forEach(card => {
+      const tags = card.getAttribute('data-tags') || '';
+      card.style.display = (category === 'all' || tags.includes(category)) ? '' : 'none';
+    });
+    document.querySelectorAll('.project-grid').forEach(grid => {
+      const visible = [...grid.children].some(c => c.style.display !== 'none' && !c.classList.contains('empty-note'));
+      let empty = grid.querySelector('.empty-note');
+      if (!visible) {
+        if (!empty) {
+          empty = document.createElement('div');
+          empty.className = 'empty-note';
+          empty.textContent = 'no projects in this category yet ✦';
+          grid.appendChild(empty);
+        }
+      } else if (empty) empty.remove();
+    });
+  }
+</script>
 
 </body>
 </html>
