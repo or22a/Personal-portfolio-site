@@ -98,7 +98,6 @@
 
     .home-inner { position: relative; z-index: 2; }
 
-    /* Hero header — centered */
     .home-header { text-align: center; margin-bottom: 2.5rem; }
     .home-label { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--green-muted); margin-bottom: 0.4rem; }
     .home-name {
@@ -110,27 +109,14 @@
     .home-tagline { font-size: 0.85rem; font-weight: 300; color: #666; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem; }
     .home-sub { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--green); }
 
-    /* Divider rule */
-    .home-divider {
-      display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem;
-    }
+    .home-divider { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem; }
     .home-divider-line { flex: 1; height: 1.5px; background: linear-gradient(to right, transparent, var(--paper-darker)); }
     .home-divider-line.r { background: linear-gradient(to left, transparent, var(--paper-darker)); }
     .home-divider-label { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--paper-darker); letter-spacing: 0.1em; }
 
-    /* Two-column layout */
-    .home-columns {
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 2.5rem;
-      align-items: start;
-    }
+    .home-columns { display: grid; grid-template-columns: 1fr 300px; gap: 2.5rem; align-items: start; }
 
-    /* NAV CARDS */
-    .home-nav {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
-    }
+    .home-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
     .home-card {
       background: white; padding: 1.2rem 1.4rem; text-align: left;
       position: relative; cursor: pointer;
@@ -150,83 +136,32 @@
     .home-card:nth-child(5) { transform: rotate(0.5deg); }
     .home-card:hover { box-shadow: 4px 6px 20px rgba(0,0,0,0.15); transform: translateY(-3px) rotate(0deg) !important; }
     .home-card.wide { grid-column: 1 / -1; }
-
     .home-card-num { font-family: 'Playfair Display', serif; font-size: 0.75rem; font-style: italic; color: var(--paper-darker); margin-bottom: 0.3rem; }
     .home-card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
     .home-card-desc { font-size: 0.76rem; color: #777; line-height: 1.55; padding-right: 1.2rem; }
     .home-card-arrow { position: absolute; bottom: 0.9rem; right: 1rem; font-size: 1rem; color: var(--green); opacity: 0.45; transition: opacity 0.2s, transform 0.2s; }
     .home-card:hover .home-card-arrow { opacity: 1; transform: translateX(3px); }
-
     .home-postit { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--green-muted); margin-top: 1.2rem; text-align: center; }
 
-    /* ═══ NEWS / UPDATES COLUMN ════════════════ */
+    /* NEWS */
     .news-column { position: relative; }
-
-    .news-header {
-      display: flex; align-items: center; gap: 0.6rem;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 0.5rem; margin-bottom: 0.2rem;
-    }
-    .news-masthead {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem; font-weight: 900; letter-spacing: 0.04em;
-      color: var(--ink); text-transform: uppercase;
-    }
-    .news-edition {
-      font-family: 'Caveat', cursive; font-size: 0.78rem; color: var(--green-muted);
-      margin-left: auto; white-space: nowrap;
-    }
+    .news-header { display: flex; align-items: center; gap: 0.6rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem; margin-bottom: 0.2rem; }
+    .news-masthead { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 900; letter-spacing: 0.04em; color: var(--ink); text-transform: uppercase; }
+    .news-edition { font-family: 'Caveat', cursive; font-size: 0.78rem; color: var(--green-muted); margin-left: auto; white-space: nowrap; }
     .news-rule { height: 1px; background: var(--ink); margin-bottom: 1rem; }
-
     .news-feed { display: flex; flex-direction: column; gap: 0; }
-
-    .news-item {
-      padding: 0.9rem 0;
-      border-bottom: 1px dashed var(--paper-darker);
-      position: relative;
-    }
+    .news-item { padding: 0.9rem 0; border-bottom: 1px dashed var(--paper-darker); position: relative; }
     .news-item:last-child { border-bottom: none; }
-
-    .news-item-date {
-      font-family: 'Caveat', cursive; font-size: 0.72rem;
-      color: var(--green-muted); letter-spacing: 0.12em;
-      text-transform: uppercase; margin-bottom: 0.3rem;
-      display: flex; align-items: center; gap: 0.4rem;
-    }
-    .news-item-date::after {
-      content: ''; flex: 1; height: 1px; background: var(--paper-darker);
-    }
-
-    .news-item-badge {
-      display: inline-block;
-      font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em;
-      text-transform: uppercase; padding: 0.15rem 0.45rem;
-      background: var(--green); color: var(--paper);
-      margin-bottom: 0.35rem;
-    }
+    .news-item-date { font-family: 'Caveat', cursive; font-size: 0.72rem; color: var(--green-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+    .news-item-date::after { content: ''; flex: 1; height: 1px; background: var(--paper-darker); }
+    .news-item-badge { display: inline-block; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.15rem 0.45rem; background: var(--green); color: var(--paper); margin-bottom: 0.35rem; }
     .news-item-badge.red { background: var(--red-stamp); }
     .news-item-badge.outline { background: transparent; border: 1.5px solid var(--paper-darker); color: #999; }
+    .news-item-title { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 0.35rem; }
+    .news-item-body { font-size: 0.77rem; color: #666; line-height: 1.6; }
+    .news-pin { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #e07070, var(--red-stamp)); box-shadow: 0 2px 4px rgba(0,0,0,0.3); z-index: 4; }
 
-    .news-item-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.9rem; font-weight: 700; line-height: 1.3;
-      color: var(--ink); margin-bottom: 0.35rem;
-    }
-    .news-item-body {
-      font-size: 0.77rem; color: #666; line-height: 1.6;
-    }
-
-    /* Pin decoration on news column */
-    .news-pin {
-      position: absolute; top: -10px; left: 50%;
-      transform: translateX(-50%);
-      width: 14px; height: 14px; border-radius: 50%;
-      background: radial-gradient(circle at 40% 35%, #e07070, var(--red-stamp));
-      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-      z-index: 4;
-    }
-
-    /* ═══ SHARED INNER STYLES ════════════════════ */
+    /* SHARED */
     .section-wrap { padding: 3.5rem 0; }
     .section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
     .section-num { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--green-muted); }
@@ -286,18 +221,15 @@
     .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900; line-height: 0.95; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 1rem; }
     .page-title em { font-style: italic; color: var(--green); }
     .page-subtitle { font-size: 0.9rem; font-weight: 300; color: #666; letter-spacing: 0.15em; text-transform: uppercase; }
-
     .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; align-items: center; }
     .filter-label { font-family: 'Caveat', cursive; font-size: 0.95rem; color: var(--green-muted); margin-right: 0.5rem; }
     .filter-btn { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.8rem; border: 1.5px solid var(--paper-darker); background: transparent; color: #777; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
     .filter-btn:hover, .filter-btn.active { background: var(--green); border-color: var(--green); color: var(--paper); }
-
     .category-section { margin-bottom: 3rem; }
     .category-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
     .category-label { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--green-muted); letter-spacing: 0.2em; text-transform: uppercase; background: var(--paper-dark); padding: 0.2rem 0.7rem; transform: rotate(-0.5deg); display: inline-block; }
     .category-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); }
     .category-line { flex: 1; height: 1.5px; background: linear-gradient(to right, var(--ink), transparent); opacity: 0.15; min-width: 20px; }
-
     .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; align-items: start; }
     .pcard { background: white; padding: 1.4rem 1.5rem; position: relative; box-shadow: 2px 3px 10px rgba(0,0,0,0.07); transition: box-shadow 0.2s, transform 0.2s; border-left: 3px solid var(--green); }
     .pcard:hover { box-shadow: 4px 6px 18px rgba(0,0,0,0.13); transform: translateY(-2px) rotate(0deg) !important; }
@@ -356,7 +288,6 @@
       <div class="stamp">Portfolio<br>2026</div>
       <div class="home-inner">
 
-        <!-- Header -->
         <div class="home-header">
           <div class="home-label">✦ hello, I'm</div>
           <h1 class="home-name">Olivia <em>Reiter</em></h1>
@@ -364,17 +295,13 @@
           <div class="home-sub"></div>
         </div>
 
-        <!-- Decorative divider -->
         <div class="home-divider">
           <div class="home-divider-line"></div>
           <div class="home-divider-label">✦ &nbsp;&nbsp; ✦</div>
           <div class="home-divider-line r"></div>
         </div>
 
-        <!-- Two columns: nav cards + news -->
         <div class="home-columns">
-
-          <!-- Left: nav cards -->
           <div>
             <div class="home-nav">
               <div class="home-card" onclick="showTab('about')">
@@ -411,7 +338,6 @@
             <div class="home-postit">open to internships &amp; cool projects ✦</div>
           </div>
 
-          <!-- Right: news/updates -->
           <div class="news-column">
             <div class="news-pin"></div>
             <div class="news-header">
@@ -419,7 +345,6 @@
               <span class="news-edition">Spring 2026</span>
             </div>
             <div class="news-rule"></div>
-
             <div class="news-feed">
 
               <div class="news-item">
@@ -445,10 +370,10 @@
 
             </div>
           </div>
-        </div><!-- end .home-columns -->
+        </div>
 
-      </div><!-- end .home-inner -->
-    </div><!-- end #panel-home -->
+      </div>
+    </div>
 
     <!-- ═══ ABOUT ════════════════════════════════ -->
     <div class="tab-panel" id="panel-about">
@@ -463,7 +388,7 @@
           <div class="about-text">
             <p>I'm a CS student at FSU, currently contributing to <strong>research</strong> and leading a <strong>freelance full-stack development</strong> project creating a custom charm builder for e-commerce.</p>
             <p>I'm interested in the development of AI and ML and how to use them effectively yet responsibly.</p>
-            <p>Outside of computer science, I enjoy travel and exploring. I studied in Valencia, Spain in Spring 2024, and have been to around 15 countries. Experiencing different cultures is one my passions and one of the main motivators for my interest in the Spanish and Arabic languages.    </p>
+            <p>Outside of computer science, I enjoy travel and exploring. I studied in Valencia, Spain in Spring 2024, and have been to around 15 countries. Experiencing different cultures is one my passions and one of the main motivators for my interest in the Spanish and Arabic languages.</p>
           </div>
           <div class="clipping">
             <div class="clipping-label">At a glance</div>
@@ -679,7 +604,7 @@
 <div class="footer">© 2026 Olivia Reiter</div>
 
 <script>
-  function showTab(name) {
+  function showTab(name, pushState) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
     document.getElementById('panel-' + name).classList.add('active');
@@ -691,7 +616,20 @@
       document.body.classList.remove('on-home');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (pushState !== false) {
+      var url = name === 'home' ? '/' : ('/#' + name);
+      history.pushState({ tab: name }, '', url);
+    }
   }
+
+  // Handle browser back/forward
+  window.addEventListener('popstate', function(e) {
+    var name = (e.state && e.state.tab) ? e.state.tab : 'home';
+    showTab(name, false);
+  });
+
+  // Set initial history state
+  history.replaceState({ tab: 'home' }, '', window.location.pathname);
 
   function filterCards(category, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
