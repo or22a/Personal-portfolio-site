@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Olivia Reiter</title>
+<meta name="description" content="Olivia Reiter — computer science at Florida State University. Machine learning, full-stack development, and research."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"/>
@@ -21,6 +22,7 @@
     --blue-deep:   #3c5790;
     --teal-deep:   #2b625e;
     --moss-deep:   #4e6a2b;
+    --rose-deep:   #8a4f5f;
     --bark-deep:   #6b5a2a;
 
     --accent:      #2b625e;
@@ -130,6 +132,7 @@
     transition:border-color .25s ease, color .25s ease;
   }
   .caption .contact:hover{ color:var(--teal-deep); border-color:var(--teal-deep); }
+  .caption .sep{ color:var(--ink-faint); }
   .caption .place{ margin-top:.9rem; font-size:.74rem; color:var(--ink-soft); opacity:.75; }
 
   .wing-list{ display:none; }
@@ -289,6 +292,76 @@
 
   .empty{ padding:1.6rem 0; font-family:'Fraunces',serif; font-style:italic; color:var(--ink-faint); }
 
+  /* ── travel ── */
+  #panel-travel{ max-width:78ch; }
+  .epigraph{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 40, 'WONK' 0, 'opsz' 40;
+    font-style:italic; font-size:.98rem; line-height:1.7;
+    color:var(--ink-soft); margin-top:1.4rem; max-width:56ch;
+  }
+
+  .log{ margin-top:2.2rem; padding-left:1.6rem; border-left:1px solid var(--hair); }
+  .year{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 55, 'WONK' 1, 'opsz' 90;
+    font-weight:400; font-size:1.6rem; color:var(--ink);
+    margin-top:2.2rem; position:relative;
+  }
+  .year:first-child{ margin-top:0; }
+  .year::before{
+    content:''; position:absolute; left:-1.98rem; top:.55em;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--accent);
+  }
+  .stop{ position:relative; padding:1.1rem 0 1.3rem; }
+  .stop::before{
+    content:''; position:absolute; left:-1.86rem; top:1.5rem;
+    width:5px; height:5px; border-radius:50%;
+    background:var(--wash-lift); border:1.5px solid var(--accent);
+  }
+  .stop .where{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 72;
+    font-weight:500; font-size:1.14rem;
+  }
+  .stop .when{ margin-top:.15rem; font-size:.79rem; color:var(--ink-faint); }
+  .stop p{ margin-top:.5rem; font-size:.93rem; line-height:1.75; max-width:62ch; }
+
+  .stop.todo .where, .stop.todo p{ color:var(--ink-faint); font-style:italic; }
+  .stop.todo{ border-left:2px dashed var(--hair); margin-left:-1.6rem; padding-left:1.5rem; }
+  .stop.todo::before{ display:none; }
+
+  /* photo plates */
+  .plates{ display:grid; gap:1.1rem; margin:1.6rem 0 .4rem; }
+  .plates.pair{ grid-template-columns:1fr 1fr; }
+  .plate-photo{
+    background:#f2f0e6; padding:.7rem .7rem .1rem;
+    border:1px solid rgba(28,38,32,.18);
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .plate-photo img{ display:block; width:100%; height:auto; }
+  .plate-photo figcaption{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 40, 'WONK' 0, 'opsz' 30;
+    font-style:italic; font-size:.8rem; color:var(--ink-soft);
+    padding:.6rem .1rem .7rem; line-height:1.5;
+  }
+  .plate-empty{
+    aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+    border:1px dashed var(--hair); color:var(--ink-faint);
+    font-family:'Fraunces',serif; font-style:italic; font-size:.85rem;
+    text-align:center; padding:1rem;
+  }
+
+  .also{ margin-top:2.4rem; padding-top:1.2rem; border-top:1px solid var(--hair); }
+  .also .countries{ list-style:none; margin-top:.7rem; display:flex; flex-wrap:wrap; gap:.4rem 1.3rem; }
+  .also .countries li{ font-size:.93rem; color:#2c382f; }
+
+  @media (max-width:640px){
+    .plates.pair{ grid-template-columns:1fr; }
+  }
+
   .reach{ list-style:none; margin-top:1.4rem; }
   .reach li{ padding:.8rem 0; border-bottom:1px solid var(--hair); }
   .reach li:first-child{ border-top:1px solid var(--hair); }
@@ -353,6 +426,9 @@
           </linearGradient>
           <linearGradient id="g-moss" x1="0" y1="0" x2="1" y2=".25">
             <stop offset="0%" stop-color="#dbdcb6"/><stop offset="42%" stop-color="#b6bd85"/><stop offset="100%" stop-color="#4e6a2b"/>
+          </linearGradient>
+          <linearGradient id="g-rose" x1="0" y1="0" x2="1" y2=".25">
+            <stop offset="0%" stop-color="#e3c6c6"/><stop offset="42%" stop-color="#c19099"/><stop offset="100%" stop-color="#8a4f5f"/>
           </linearGradient>
           <linearGradient id="g-bark" x1="0" y1="0" x2="1" y2=".25">
             <stop offset="0%" stop-color="#e0d5b6"/><stop offset="42%" stop-color="#c9b78d"/><stop offset="100%" stop-color="#6b5a2a"/>
@@ -528,6 +604,8 @@
       <div class="name">Olivia Reiter</div>
       <div class="affil">Computer science at Florida State University</div>
       <hr/>
+      <a class="contact" href="#travel" data-tab="travel">Travel</a>
+      <span class="sep">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
       <a class="contact" href="#contact" data-tab="contact">Get in touch</a>
       <div class="place">Tallahassee, Florida &mdash; 2026</div>
     </div>
@@ -744,6 +822,76 @@
           </div>
         </section>
 
+
+        <!-- TRAVEL -->
+        <section class="panel" id="panel-travel" aria-labelledby="h-travel">
+          <h2 id="h-travel">Travel</h2>
+          <div class="lede">Around fifteen countries so far</div>
+
+          <p class="epigraph">The globe skimmer crosses the Indian Ocean on four wings and a
+          tailwind &mdash; the longest migration of any insect. Mine has been less impressive,
+          but I&rsquo;ve been keeping a record.</p>
+
+          <div class="log">
+
+            <h3 class="year">2024</h3>
+
+            <div class="stop">
+              <div class="where">Valencia, Spain</div>
+              <div class="when">Spring semester</div>
+              <p>I studied here for a semester. Write a few lines about what it was
+              actually like &mdash; something specific enough that it could only be you
+              saying it.</p>
+            </div>
+
+            <div class="plates pair">
+              <!-- Swap each placeholder for:
+                   <figure class="plate-photo">
+                     <img src="photos/valencia-01.jpg" alt="Short description of what is in the photo" loading="lazy"/>
+                     <figcaption>Where this was, and when</figcaption>
+                   </figure>                                                    -->
+              <figure class="plate-photo">
+                <div class="plate-empty">photo</div>
+                <figcaption>Caption goes here</figcaption>
+              </figure>
+              <figure class="plate-photo">
+                <div class="plate-empty">photo</div>
+                <figcaption>Caption goes here</figcaption>
+              </figure>
+            </div>
+
+            <div class="stop todo">
+              <div class="where">Another stop from this year</div>
+              <p>Copy this block for each place worth writing about. Delete the
+              &ldquo;todo&rdquo; class once it has real content.</p>
+            </div>
+
+            <h3 class="year">2023</h3>
+
+            <div class="stop todo">
+              <div class="where">A place from 2023</div>
+              <p>Not every country needs an entry here. Save these for the trips you
+              actually have something to say about; the rest can live in the list at
+              the bottom.</p>
+            </div>
+
+            <div class="plates">
+              <figure class="plate-photo">
+                <div class="plate-empty">photo &mdash; this one runs full width</div>
+                <figcaption>Caption goes here</figcaption>
+              </figure>
+            </div>
+
+          </div>
+
+          <div class="also">
+            <h3>Also recorded</h3>
+            <ul class="countries">
+              <li>List the rest of your countries here</li>
+            </ul>
+          </div>
+        </section>
+
         <!-- CONTACT -->
         <section class="panel" id="panel-contact" aria-labelledby="h-contact">
           <h2 id="h-contact">Get in touch</h2>
@@ -765,18 +913,19 @@
 
       <!-- leaf nav -->
       <nav class="stem-nav" aria-label="Sections">
-        <svg viewBox="0 0 210 500" xmlns="http://www.w3.org/2000/svg">
-          <path class="stem" d="M 193,10 C 186,120 197,270 189,478"/>
+        <svg viewBox="0 0 210 560" xmlns="http://www.w3.org/2000/svg">
+          <path class="stem" d="M 193,8 C 186,150 197,340 189,540"/>
           <g>
-            <path class="petiole" d="M 191,48 L 174,50"/>
-            <path class="petiole" d="M 192,140 L 175,143"/>
-            <path class="petiole" d="M 193,232 L 176,234"/>
-            <path class="petiole" d="M 193,324 L 176,327"/>
-            <path class="petiole" d="M 192,416 L 175,418"/>
+            <path class="petiole" d="M 192,44 L 175,46"/>
+            <path class="petiole" d="M 192,134 L 175,136"/>
+            <path class="petiole" d="M 192,224 L 175,226"/>
+            <path class="petiole" d="M 192,314 L 175,316"/>
+            <path class="petiole" d="M 192,404 L 175,406"/>
+            <path class="petiole" d="M 192,494 L 175,496"/>
           </g>
 
           <a class="leaf" href="#about" data-tab="about" aria-label="About me">
-            <g transform="translate(176,50) rotate(-16)">
+            <g transform="translate(176,46) rotate(-16)">
               <g class="leaf-turn">
                 <use href="#leaf-shape" class="leaf-fill" fill="url(#g-mauve)"/>
                 <use href="#leaf-veins"/>
@@ -788,7 +937,7 @@
           </a>
 
           <a class="leaf" href="#work" data-tab="work" aria-label="Selected work">
-            <g transform="translate(177,143) rotate(-9)">
+            <g transform="translate(176,136) rotate(-9)">
               <g class="leaf-turn">
                 <use href="#leaf-shape" class="leaf-fill" fill="url(#g-blue)"/>
                 <use href="#leaf-veins"/>
@@ -800,7 +949,7 @@
           </a>
 
           <a class="leaf" href="#projects" data-tab="projects" aria-label="All projects">
-            <g transform="translate(178,234) rotate(-18)">
+            <g transform="translate(176,226) rotate(-18)">
               <g class="leaf-turn">
                 <use href="#leaf-shape" class="leaf-fill" fill="url(#g-teal)"/>
                 <use href="#leaf-veins"/>
@@ -812,7 +961,7 @@
           </a>
 
           <a class="leaf" href="#skills" data-tab="skills" aria-label="Skills">
-            <g transform="translate(178,327) rotate(-11)">
+            <g transform="translate(176,316) rotate(-11)">
               <g class="leaf-turn">
                 <use href="#leaf-shape" class="leaf-fill" fill="url(#g-moss)"/>
                 <use href="#leaf-veins"/>
@@ -823,8 +972,20 @@
             </g>
           </a>
 
+          <a class="leaf" href="#travel" data-tab="travel" aria-label="Travel">
+            <g transform="translate(176,406) rotate(-17)">
+              <g class="leaf-turn">
+                <use href="#leaf-shape" class="leaf-fill" fill="url(#g-rose)"/>
+                <use href="#leaf-veins"/>
+                <use href="#leaf-shape" class="leaf-edge"/>
+                <text class="leaf-label" fill="#5c2f3b" x="-92" y="5">Travel</text>
+                <use href="#leaf-shape" class="leaf-hit"/>
+              </g>
+            </g>
+          </a>
+
           <a class="leaf" href="#contact" data-tab="contact" aria-label="Get in touch">
-            <g transform="translate(177,418) rotate(-15)">
+            <g transform="translate(176,496) rotate(-12)">
               <g class="leaf-turn">
                 <use href="#leaf-shape" class="leaf-fill" fill="url(#g-bark)"/>
                 <use href="#leaf-veins"/>
@@ -843,10 +1004,10 @@
 
 <script>
 (function(){
-  var TABS = ['about','work','projects','skills','contact'];
+  var TABS = ['about','work','projects','skills','travel','contact'];
   var ACCENT = {
     about:'#7d6288', work:'#3c5790', projects:'#2b625e',
-    skills:'#4e6a2b', contact:'#6b5a2a'
+    skills:'#4e6a2b', travel:'#8a4f5f', contact:'#6b5a2a'
   };
   var body = document.body;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
