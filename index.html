@@ -1,651 +1,939 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Olivia Reiter</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Caveat:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --paper: #f5f0e8;
-      --paper-dark: #e8e0ce;
-      --paper-darker: #d4c9b0;
-      --ink: #1a1a18;
-      --green: #2d4a2d;
-      --green-light: #4a7c4a;
-      --green-muted: #6b8f6b;
-      --red-stamp: #8b2020;
-      --tape: rgba(200,220,200,0.55);
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Olivia Reiter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --wash:        #e2e7db;
+    --wash-lift:   #edefe6;
+    --wash-deep:   #d2d9ca;
+    --ink:         #1c2620;
+    --ink-soft:    #5b6a5d;
+    --ink-faint:   #8a9589;
+    --hair:        #bfc9b6;
+
+    --mauve-deep:  #7d6288;
+    --blue-deep:   #3c5790;
+    --teal-deep:   #2b625e;
+    --moss-deep:   #4e6a2b;
+    --bark-deep:   #6b5a2a;
+
+    --accent:      #2b625e;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    min-height:100vh;
+    background:radial-gradient(115% 85% at 50% 30%, var(--wash-lift) 0%, var(--wash) 55%, var(--wash-deep) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    padding:clamp(0.9rem, 2.6vw, 2rem);
+  }
+  body::after{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:40;
+    opacity:.055; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{ background:rgba(43,98,94,.18); }
+
+  /* ── plate frame, shared by cover and site ── */
+  .plate{
+    position:relative;
+    min-height:calc(100vh - 2 * clamp(0.9rem, 2.6vw, 2rem));
+    display:flex; flex-direction:column;
+    padding:clamp(1.5rem, 3.5vw, 2.6rem) clamp(1rem, 4vw, 3rem) clamp(1.4rem, 3vw, 2.2rem);
+    border:1px solid rgba(28,38,32,.22);
+  }
+  .plate::before{
+    content:''; position:absolute; inset:7px;
+    border:1px solid rgba(28,38,32,.10); pointer-events:none;
+  }
+  .tick{ position:absolute; width:15px; height:15px; pointer-events:none; z-index:2; }
+  .tick::before,.tick::after{ content:''; position:absolute; background:rgba(28,38,32,.5); }
+  .tick::before{ width:15px; height:1px; }
+  .tick::after{ width:1px; height:15px; }
+  .tl{ top:-8px; left:-8px; } .tl::before{top:0;left:0} .tl::after{top:0;left:0}
+  .tr{ top:-8px; right:-8px; } .tr::before{top:0;right:0} .tr::after{top:0;right:0}
+  .bl{ bottom:-8px; left:-8px; } .bl::before{bottom:0;left:0} .bl::after{bottom:0;left:0}
+  .br{ bottom:-8px; right:-8px; } .br::before{bottom:0;right:0} .br::after{bottom:0;right:0}
+
+  /* ═══════════ COVER ═══════════ */
+  .cover{ display:none; flex:1; align-items:center; }
+  body.on-cover .cover{ display:flex; }
+  body.on-cover .site{ display:none; }
+  body.on-site .cover{ display:none; }
+
+  .cover-inner{
+    width:100%; margin:auto;
+    display:flex; flex-direction:column; align-items:center;
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  body.leaving .cover-inner{ opacity:0; transform:scale(.97) translateY(-8px); }
+
+  .welcome{ text-align:center; }
+  .welcome h1{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 60, 'WONK' 1, 'opsz' 132;
+    font-weight:400; font-size:clamp(2.1rem, 5.4vw, 3.5rem);
+    line-height:1; letter-spacing:-.015em;
+  }
+  .welcome h1 em{ font-style:italic; }
+  .welcome p{ margin-top:.7rem; font-size:clamp(.82rem, 1.6vw, .95rem); color:var(--ink-soft); }
+
+  .specimen{ width:100%; display:flex; flex-direction:column; align-items:center; margin-top:clamp(.4rem, 2vw, 1.2rem); }
+  svg.dragonfly{ width:100%; max-width:min(860px, 92vw); height:auto; overflow:visible; }
+
+  .wing{ cursor:pointer; }
+  .wing-fill{ opacity:.5; transition:opacity .45s ease; }
+  .wing-cells{ opacity:.34; transition:opacity .45s ease; }
+  .wing-edge{ fill:none; stroke:var(--ink); stroke-width:2; opacity:.62; transition:stroke-width .3s ease, opacity .3s ease; }
+  .vein{ fill:none; stroke:var(--ink); stroke-width:.9; opacity:.34; }
+  .costa{ fill:none; stroke:var(--ink); stroke-width:2.6; opacity:.7; stroke-linecap:round; }
+  .stigma{ fill:var(--ink); opacity:.62; }
+  .wing-label{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 96;
+    font-weight:500; font-size:33px; text-anchor:middle; pointer-events:none;
+  }
+  .wing-rule{ stroke-width:1.4; opacity:0; transition:opacity .3s ease; }
+  .wing:hover .wing-fill, .wing:focus-visible .wing-fill{ opacity:.75; }
+  .wing:hover .wing-cells, .wing:focus-visible .wing-cells{ opacity:.5; }
+  .wing:hover .wing-edge, .wing:focus-visible .wing-edge{ stroke-width:3; opacity:.9; }
+  .wing:hover .wing-rule, .wing:focus-visible .wing-rule{ opacity:.75; }
+  .wing:focus{ outline:none; }
+
+  .body-ink{ fill:#232f27; }
+  .segment{ fill:none; stroke:var(--wash-lift); stroke-width:1.5; opacity:.34; }
+  .leg{ fill:none; stroke:#232f27; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
+
+  .caption{ width:100%; max-width:640px; margin-top:clamp(.6rem, 2.2vw, 1.4rem); text-align:center; }
+  .caption .name{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 40, 'WONK' 0, 'opsz' 60;
+    font-style:italic; font-weight:400; font-size:clamp(1.25rem, 2.6vw, 1.6rem);
+  }
+  .caption .affil{ margin-top:.3rem; font-size:.85rem; color:var(--ink-soft); }
+  .caption hr{ border:0; height:1px; background:var(--hair); margin:clamp(.85rem,2vw,1.2rem) auto; width:70px; }
+  .caption .contact{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 60;
+    font-size:1.02rem; color:var(--ink); text-decoration:none;
+    border-bottom:1px solid rgba(28,38,32,.4); padding-bottom:2px;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .caption .contact:hover{ color:var(--teal-deep); border-color:var(--teal-deep); }
+  .caption .place{ margin-top:.9rem; font-size:.74rem; color:var(--ink-soft); opacity:.75; }
+
+  .wing-list{ display:none; }
+
+  .unfold{
+    transform-box:fill-box; transform-origin:0% 50%;
+    transform:scale(.12,.55) rotate(-7deg); opacity:0;
+    animation:unfold 1.15s cubic-bezier(.18,.85,.3,1) forwards;
+  }
+  .w1 .unfold{ animation-delay:.15s; }
+  .w2 .unfold{ animation-delay:.28s; }
+  .w3 .unfold{ animation-delay:.41s; }
+  .w4 .unfold{ animation-delay:.54s; }
+  @keyframes unfold{ to{ transform:scale(1,1) rotate(0deg); opacity:1; } }
+
+  .breathe{
+    transform-box:fill-box; transform-origin:0% 50%;
+    animation:breathe 7s ease-in-out 2s infinite alternate;
+  }
+  .w2 .breathe, .w3 .breathe{ animation-delay:2.9s; }
+  @keyframes breathe{
+    from{ transform:rotate(0deg) scale(1,1); }
+    to{   transform:rotate(1.1deg) scale(1.008,1.04); }
+  }
+  body.leaving .unfold{ animation:fold .55s cubic-bezier(.6,0,.8,.4) forwards; }
+  body.leaving .breathe{ animation:none; }
+  @keyframes fold{ to{ transform:scale(.1,.5) rotate(-9deg); opacity:0; } }
+
+  /* ═══════════ SITE ═══════════ */
+  .site{ display:none; flex:1; flex-direction:column; }
+  body.on-site .site{ display:flex; animation:arrive .55s ease both; }
+  @keyframes arrive{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none; } }
+
+  .site-head{
+    display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;
+    padding-bottom:1rem; border-bottom:1px solid var(--hair);
+  }
+  .site-head .who{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 40, 'WONK' 0, 'opsz' 60;
+    font-style:italic; font-size:1.2rem;
+  }
+  .to-cover{
+    margin-left:auto; background:none; border:0; cursor:pointer;
+    font-family:'Instrument Sans', sans-serif; font-size:.8rem; color:var(--ink-soft);
+    padding:.25rem 0; border-bottom:1px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .to-cover:hover{ color:var(--ink); border-color:var(--hair); }
+  .to-cover:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  .site-body{
+    flex:1;
+    display:grid; grid-template-columns:minmax(0,1fr) 230px;
+    gap:clamp(1.5rem, 4vw, 3.5rem);
+    padding-top:clamp(1.4rem, 3vw, 2.4rem);
+  }
+
+  /* leaf nav */
+  .stem-nav{ position:sticky; top:1.5rem; align-self:start; }
+  .stem-nav svg{ width:100%; height:auto; overflow:visible; display:block; }
+  .stem{ fill:none; stroke:#6b5a2a; stroke-width:3.2; opacity:.55; stroke-linecap:round; }
+  .petiole{ fill:none; stroke:#6b5a2a; stroke-width:2.4; opacity:.6; stroke-linecap:round; }
+  .leaf{ cursor:pointer; }
+  .leaf-fill{ opacity:.4; transition:opacity .35s ease; }
+  .leaf-edge{ fill:none; stroke:var(--ink); stroke-width:1.5; opacity:.5; transition:opacity .3s ease, stroke-width .3s ease; }
+  .leaf-vein{ fill:none; stroke:var(--ink); stroke-width:.8; opacity:.3; }
+  .leaf-label{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 60;
+    font-weight:400; font-size:17px; text-anchor:middle; pointer-events:none;
+  }
+  .leaf-turn{ transform-box:fill-box; transform-origin:100% 50%; transition:transform .4s cubic-bezier(.3,.8,.4,1); }
+  .leaf:hover .leaf-fill{ opacity:.62; }
+  .leaf:hover .leaf-edge{ opacity:.75; }
+  .leaf:hover .leaf-turn{ transform:rotate(-3.5deg); }
+  .leaf:focus{ outline:none; }
+  .leaf:focus-visible .leaf-edge{ opacity:1; stroke-width:2.6; }
+  .leaf.current .leaf-fill{ opacity:.9; }
+  .leaf.current .leaf-edge{ opacity:.85; stroke-width:2.2; }
+  .leaf.current .leaf-turn{ transform:rotate(-6deg) scale(1.04); }
+  .leaf.current .leaf-label{ font-weight:600; }
+
+  /* panels */
+  .panel{ display:none; max-width:70ch; }
+  .panel.showing{ display:block; animation:arrive .4s ease both; }
+  .panel h2{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 55, 'WONK' 1, 'opsz' 110;
+    font-weight:400; font-size:clamp(1.9rem, 4.2vw, 2.7rem);
+    line-height:1.05; letter-spacing:-.015em;
+  }
+  .panel > .lede{
+    margin-top:.65rem; font-size:.9rem; color:var(--ink-soft);
+    padding-bottom:1.3rem; border-bottom:1px solid var(--hair);
+  }
+  .panel p{ font-size:.97rem; line-height:1.78; margin-top:1rem; color:#2c382f; }
+  .panel a{ color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(28,38,32,.35); transition:color .2s, border-color .2s; }
+  .panel a:hover{ color:var(--accent); border-color:var(--accent); }
+  .panel a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  .aside{ margin-top:2rem; padding-top:1.1rem; border-top:1px solid var(--hair); }
+  .aside h3, .group h3{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 40, 'WONK' 0, 'opsz' 40;
+    font-style:italic; font-weight:400; font-size:1.02rem; color:var(--ink-soft);
+  }
+  .glance{ list-style:none; margin-top:.7rem; display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+  .glance li{ font-size:.88rem; color:#2c382f; }
+
+  .updates{ margin-top:1.6rem; }
+  .update{ padding:1rem 0; border-bottom:1px solid var(--hair); }
+  .update:first-of-type{ border-top:1px solid var(--hair); }
+  .update .when{ font-size:.74rem; color:var(--ink-faint); }
+  .update .what{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 45, 'WONK' 0, 'opsz' 40;
+    font-size:1.05rem; margin-top:.15rem;
+  }
+  .update p{ margin-top:.35rem; font-size:.9rem; line-height:1.7; }
+
+  .entry{ padding:1.5rem 0 1.5rem 1.1rem; border-bottom:1px solid var(--hair); position:relative; }
+  .entry:first-of-type{ border-top:1px solid var(--hair); }
+  .entry::before{ content:''; position:absolute; left:0; top:1.75rem; width:3px; height:1.5rem; background:var(--accent); opacity:.75; }
+  .entry h3{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 72;
+    font-weight:500; font-size:1.22rem; line-height:1.25;
+  }
+  .entry .meta{
+    margin-top:.25rem; font-size:.79rem; color:var(--ink-faint);
+    font-family:'Fraunces', Georgia, serif; font-style:italic;
+  }
+  .entry p{ margin-top:.55rem; font-size:.93rem; line-height:1.75; }
+  .entry .stack{ margin-top:.7rem; font-size:.78rem; color:var(--ink-soft); }
+  .entry ul{ list-style:none; margin-top:.6rem; }
+  .entry ul li{ font-size:.88rem; line-height:1.7; padding-left:1rem; position:relative; color:#2c382f; }
+  .entry ul li::before{ content:''; position:absolute; left:0; top:.72em; width:5px; height:1px; background:var(--ink-faint); }
+
+  .filters{ display:flex; flex-wrap:wrap; gap:.2rem 1.1rem; margin:1.4rem 0 .2rem; align-items:baseline; }
+  .filters .lbl{ font-family:'Fraunces',serif; font-style:italic; font-size:.85rem; color:var(--ink-faint); }
+  .filters button{
+    background:none; border:0; cursor:pointer; padding:.15rem 0;
+    font-family:'Instrument Sans',sans-serif; font-size:.83rem; color:var(--ink-soft);
+    border-bottom:1px solid transparent; transition:color .2s, border-color .2s;
+  }
+  .filters button:hover{ color:var(--ink); }
+  .filters button[aria-pressed="true"]{ color:var(--ink); border-color:var(--ink); }
+  .filters button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  .group{ margin-top:2rem; }
+  .group .items{ list-style:none; margin-top:.6rem; display:flex; flex-wrap:wrap; gap:.35rem 1.3rem; }
+  .group .items li{ font-size:.93rem; color:#2c382f; }
+
+  .empty{ padding:1.6rem 0; font-family:'Fraunces',serif; font-style:italic; color:var(--ink-faint); }
+
+  .reach{ list-style:none; margin-top:1.4rem; }
+  .reach li{ padding:.8rem 0; border-bottom:1px solid var(--hair); }
+  .reach li:first-child{ border-top:1px solid var(--hair); }
+  .reach a{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 60;
+    font-size:1.1rem; border-bottom:0;
+  }
+  .reach .handle{ display:block; font-family:'Instrument Sans',sans-serif; font-size:.8rem; color:var(--ink-faint); margin-top:.1rem; }
+
+  @media (max-width:860px){
+    .site-body{ grid-template-columns:1fr; gap:1.6rem; }
+    .stem-nav{ position:static; order:-1; }
+    .stem-nav svg{ max-width:420px; margin:0 auto; }
+  }
+  @media (max-width:760px){
+    .wing-label{ display:none; }
+    .wing{ pointer-events:none; }
+    svg.dragonfly{ max-width:400px; }
+    .wing-list{
+      display:block; list-style:none; width:100%; max-width:330px;
+      margin:1.4rem auto 0; border-top:1px solid var(--hair);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #c8bfa8;
-      font-family: 'DM Sans', sans-serif;
-      color: var(--ink);
-      overflow-x: hidden;
-      min-height: 100vh;
+    .wing-list a{
+      display:flex; align-items:center; gap:.85rem; padding:.9rem .2rem;
+      text-decoration:none; color:var(--ink); border-bottom:1px solid var(--hair);
+      font-family:'Fraunces', Georgia, serif;
+      font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 60; font-size:1.15rem;
     }
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 999; opacity: 0.4;
-    }
+    .wing-list .chip{ width:10px; height:10px; flex:none; border:1px solid rgba(28,38,32,.55); }
+    .wing-list li:nth-child(1) .chip{ background:var(--mauve-deep); }
+    .wing-list li:nth-child(2) .chip{ background:var(--blue-deep); }
+    .wing-list li:nth-child(3) .chip{ background:var(--teal-deep); }
+    .wing-list li:nth-child(4) .chip{ background:var(--moss-deep); }
+    .plate{ padding-left:1.1rem; padding-right:1.1rem; }
+  }
 
-    /* NAV */
-    nav {
-      background: var(--green);
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.8rem 2rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
-      position: sticky; top: 0; z-index: 100;
-    }
-    body.on-home nav { display: none; }
-    .nav-logo {
-      font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic;
-      color: var(--paper); cursor: pointer; user-select: none;
-    }
-    .nav-links { display: flex; gap: 0; list-style: none; }
-    .nav-links a {
-      font-size: 0.8rem; font-weight: 500; color: rgba(245,240,232,0.65);
-      text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase;
-      padding: 0.5rem 1.1rem; display: block;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, background 0.2s;
-    }
-    .nav-links a:hover { color: var(--paper); }
-    .nav-links a.active { color: var(--paper); border-bottom: 2px solid var(--paper); background: rgba(255,255,255,0.07); }
-
-    /* PAGE SHELL */
-    .page {
-      max-width: 980px; margin: 3rem auto;
-      background: var(--paper); position: relative;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15);
-    }
-    body.on-home .page { margin-top: 2rem; }
-
-    .torn-top {
-      width: 100%; height: 40px; background: var(--paper);
-      clip-path: polygon(0% 100%, 1% 20%, 2% 80%, 4% 10%, 6% 70%, 8% 30%, 10% 85%, 12% 15%, 14% 75%, 16% 40%, 18% 90%, 20% 20%, 22% 65%, 24% 10%, 26% 80%, 28% 35%, 30% 90%, 32% 25%, 34% 70%, 36% 15%, 38% 80%, 40% 30%, 42% 75%, 44% 20%, 46% 85%, 48% 10%, 50% 70%, 52% 30%, 54% 90%, 56% 15%, 58% 75%, 60% 25%, 62% 80%, 64% 20%, 66% 70%, 68% 35%, 70% 85%, 72% 10%, 74% 75%, 76% 30%, 78% 80%, 80% 20%, 82% 65%, 84% 15%, 86% 75%, 88% 30%, 90% 85%, 92% 20%, 94% 70%, 96% 25%, 98% 80%, 100% 40%, 100% 100%);
-      margin-top: -38px;
-    }
-    .torn-bottom {
-      width: 100%; height: 40px; background: var(--paper);
-      clip-path: polygon(0% 0%, 1% 80%, 2% 20%, 4% 90%, 6% 30%, 8% 70%, 10% 15%, 12% 85%, 14% 25%, 16% 60%, 18% 10%, 20% 80%, 22% 35%, 24% 90%, 26% 20%, 28% 65%, 30% 10%, 32% 75%, 34% 30%, 36% 85%, 38% 20%, 40% 70%, 42% 25%, 44% 80%, 46% 15%, 48% 90%, 50% 30%, 52% 70%, 54% 10%, 56% 85%, 58% 25%, 60% 75%, 62% 20%, 64% 80%, 66% 30%, 68% 65%, 70% 15%, 72% 90%, 74% 25%, 76% 70%, 78% 20%, 80% 80%, 82% 35%, 84% 85%, 86% 25%, 88% 70%, 90% 15%, 92% 80%, 94% 30%, 96% 75%, 98% 20%, 100% 60%, 100% 0%);
-      margin-bottom: -38px;
-    }
-    .page-inner { padding: 0 4rem 4rem; position: relative; }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* ═══ HOME ═══════════════════════════════════ */
-    #panel-home { padding: 3.5rem 0 4rem; position: relative; }
-
-    .home-ruled {
-      position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(transparent, transparent 31px, #d4c9b0 31px, #d4c9b0 32px);
-      opacity: 0.45;
-    }
-    .stamp {
-      position: absolute;
-      border: 3px solid var(--red-stamp); color: var(--red-stamp);
-      font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
-      padding: 0.4rem 0.8rem; opacity: 0.65; transform: rotate(-12deg);
-      top: 1.5rem; right: 0; text-align: center; z-index: 3;
-    }
-    .stamp::before { content: ''; position: absolute; inset: 3px; border: 1px solid var(--red-stamp); }
-
-    .home-inner { position: relative; z-index: 2; }
-
-    .home-header { text-align: center; margin-bottom: 2.5rem; }
-    .home-label { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--green-muted); margin-bottom: 0.4rem; }
-    .home-name {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900; line-height: 0.95;
-      color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.9rem;
-    }
-    .home-name em { font-style: italic; color: var(--green); }
-    .home-tagline { font-size: 0.85rem; font-weight: 300; color: #666; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .home-sub { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--green); }
-
-    .home-divider { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem; }
-    .home-divider-line { flex: 1; height: 1.5px; background: linear-gradient(to right, transparent, var(--paper-darker)); }
-    .home-divider-line.r { background: linear-gradient(to left, transparent, var(--paper-darker)); }
-    .home-divider-label { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--paper-darker); letter-spacing: 0.1em; }
-
-    .home-columns { display: grid; grid-template-columns: 1fr 300px; gap: 2.5rem; align-items: start; }
-
-    .home-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
-    .home-card {
-      background: white; padding: 1.2rem 1.4rem; text-align: left;
-      position: relative; cursor: pointer;
-      box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
-      border-left: 3px solid var(--green);
-      transition: box-shadow 0.2s, transform 0.18s;
-    }
-    .home-card::before {
-      content: ''; position: absolute; top: -9px; left: 16px;
-      width: 48px; height: 18px; background: var(--tape);
-      border: 1px solid rgba(150,190,150,0.4);
-    }
-    .home-card:nth-child(1) { transform: rotate(-0.5deg); }
-    .home-card:nth-child(2) { transform: rotate(0.4deg); }
-    .home-card:nth-child(3) { transform: rotate(0.3deg); }
-    .home-card:nth-child(4) { transform: rotate(-0.4deg); }
-    .home-card:nth-child(5) { transform: rotate(0.5deg); }
-    .home-card:hover { box-shadow: 4px 6px 20px rgba(0,0,0,0.15); transform: translateY(-3px) rotate(0deg) !important; }
-    .home-card.wide { grid-column: 1 / -1; }
-    .home-card-num { font-family: 'Playfair Display', serif; font-size: 0.75rem; font-style: italic; color: var(--paper-darker); margin-bottom: 0.3rem; }
-    .home-card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
-    .home-card-desc { font-size: 0.76rem; color: #777; line-height: 1.55; padding-right: 1.2rem; }
-    .home-card-arrow { position: absolute; bottom: 0.9rem; right: 1rem; font-size: 1rem; color: var(--green); opacity: 0.45; transition: opacity 0.2s, transform 0.2s; }
-    .home-card:hover .home-card-arrow { opacity: 1; transform: translateX(3px); }
-    .home-postit { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--green-muted); margin-top: 1.2rem; text-align: center; }
-
-    /* NEWS */
-    .news-column { position: relative; }
-    .news-header { display: flex; align-items: center; gap: 0.6rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem; margin-bottom: 0.2rem; }
-    .news-masthead { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 900; letter-spacing: 0.04em; color: var(--ink); text-transform: uppercase; }
-    .news-edition { font-family: 'Caveat', cursive; font-size: 0.78rem; color: var(--green-muted); margin-left: auto; white-space: nowrap; }
-    .news-rule { height: 1px; background: var(--ink); margin-bottom: 1rem; }
-    .news-feed { display: flex; flex-direction: column; gap: 0; }
-    .news-item { padding: 0.9rem 0; border-bottom: 1px dashed var(--paper-darker); position: relative; }
-    .news-item:last-child { border-bottom: none; }
-    .news-item-date { font-family: 'Caveat', cursive; font-size: 0.72rem; color: var(--green-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
-    .news-item-date::after { content: ''; flex: 1; height: 1px; background: var(--paper-darker); }
-    .news-item-badge { display: inline-block; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.15rem 0.45rem; background: var(--green); color: var(--paper); margin-bottom: 0.35rem; }
-    .news-item-badge.red { background: var(--red-stamp); }
-    .news-item-badge.outline { background: transparent; border: 1.5px solid var(--paper-darker); color: #999; }
-    .news-item-title { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 0.35rem; }
-    .news-item-body { font-size: 0.77rem; color: #666; line-height: 1.6; }
-    .news-pin { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #e07070, var(--red-stamp)); box-shadow: 0 2px 4px rgba(0,0,0,0.3); z-index: 4; }
-
-    /* SHARED */
-    .section-wrap { padding: 3.5rem 0; }
-    .section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
-    .section-num { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--green-muted); }
-    .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--ink); }
-    .section-line { flex: 1; height: 1.5px; background: linear-gradient(to right, var(--ink), transparent); opacity: 0.2; min-width: 20px; }
-    .annotation { font-family: 'Caveat', cursive; font-size: 0.95rem; color: var(--green); transform: rotate(-1.5deg); display: inline-block; opacity: 0.8; }
-
-    /* ABOUT */
-    .about-grid { display: grid; grid-template-columns: 1fr 260px; gap: 3rem; align-items: start; }
-    .about-text p { font-size: 1rem; line-height: 1.85; color: #333; margin-bottom: 1rem; }
-    .about-text strong { font-weight: 500; border-bottom: 1.5px solid var(--green); }
-    .clipping { background: white; padding: 1.5rem; position: relative; box-shadow: 2px 3px 10px rgba(0,0,0,0.1); transform: rotate(1.5deg); }
-    .clipping::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 20px; background: var(--tape); border: 1px solid rgba(150,190,150,0.4); }
-    .clipping-label { font-family: 'Caveat', cursive; font-size: 0.75rem; color: var(--green-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    .clipping-list { list-style: none; }
-    .clipping-list li { font-size: 0.85rem; color: #444; padding: 0.4rem 0; border-bottom: 1px dashed #ddd; display: flex; align-items: center; gap: 0.5rem; }
-    .clipping-list li:last-child { border-bottom: none; }
-    .clipping-list li::before { content: '✦'; color: var(--green); font-size: 0.6rem; flex-shrink: 0; }
-
-    /* WORK */
-    .projects { display: flex; flex-direction: column; gap: 2rem; }
-    .project-card { display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem; align-items: start; padding: 1.5rem; background: white; box-shadow: 2px 3px 12px rgba(0,0,0,0.08); position: relative; transition: box-shadow 0.2s; }
-    .project-card:hover { box-shadow: 4px 6px 20px rgba(0,0,0,0.14); }
-    .project-card:nth-child(odd) { transform: rotate(-0.4deg); }
-    .project-card:nth-child(even) { transform: rotate(0.3deg); }
-    .project-card::before { content: ''; position: absolute; top: -10px; left: 20px; width: 55px; height: 20px; background: var(--tape); border: 1px solid rgba(150,190,150,0.4); }
-    .project-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; font-style: italic; color: var(--paper-darker); line-height: 1; text-align: center; }
-    .project-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
-    .project-desc { font-size: 0.9rem; color: #555; line-height: 1.7; margin-bottom: 0.75rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; background: var(--green); color: var(--paper); }
-    .tag.outline { background: transparent; border: 1.5px solid var(--paper-darker); color: #777; }
-    .videos-soon { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--green-muted); text-align: center; padding: 1rem 0 0; }
-
-    /* SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-    .skill-item { font-size: 0.85rem; color: #444; padding: 0.5rem 0.75rem; border-left: 2.5px solid var(--green); background: rgba(45,74,45,0.04); transition: background 0.15s; }
-    .skill-item:hover { background: rgba(45,74,45,0.09); }
-
-    /* CONTACT */
-    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-    .contact-text { font-size: 1rem; line-height: 1.8; color: #444; margin-bottom: 1.5rem; }
-    .social-card { background: white; padding: 1.5rem; box-shadow: 2px 3px 10px rgba(0,0,0,0.08); transform: rotate(1deg); position: relative; }
-    .social-card::before { content: ''; position: absolute; top: -10px; right: 20px; width: 55px; height: 20px; background: var(--tape); border: 1px solid rgba(150,190,150,0.4); }
-    .social-card-title { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--green-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
-    .social-links { display: flex; flex-direction: column; gap: 0.5rem; }
-    .social-link { font-size: 0.9rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; border-bottom: 1px dashed #ddd; transition: color 0.2s; }
-    .social-link:last-child { border-bottom: none; }
-    .social-link:hover { color: var(--green); }
-    .social-link::before { content: '→'; color: var(--green); font-size: 0.8rem; }
-
-    /* ALL PROJECTS */
-    .projects-page-header { position: relative; padding: 4rem 0 3rem; border-bottom: 1.5px solid var(--paper-darker); margin-bottom: 3rem; }
-    .ruled-lines { position: absolute; inset: 0; background: repeating-linear-gradient(transparent, transparent 31px, #d4c9b0 31px, #d4c9b0 32px); opacity: 0.4; }
-    .breadcrumb { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--green-muted); margin-bottom: 0.5rem; cursor: pointer; display: inline-block; }
-    .breadcrumb:hover { color: var(--green); }
-    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900; line-height: 0.95; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 1rem; }
-    .page-title em { font-style: italic; color: var(--green); }
-    .page-subtitle { font-size: 0.9rem; font-weight: 300; color: #666; letter-spacing: 0.15em; text-transform: uppercase; }
-    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; align-items: center; }
-    .filter-label { font-family: 'Caveat', cursive; font-size: 0.95rem; color: var(--green-muted); margin-right: 0.5rem; }
-    .filter-btn { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.8rem; border: 1.5px solid var(--paper-darker); background: transparent; color: #777; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
-    .filter-btn:hover, .filter-btn.active { background: var(--green); border-color: var(--green); color: var(--paper); }
-    .category-section { margin-bottom: 3rem; }
-    .category-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .category-label { font-family: 'Caveat', cursive; font-size: 0.85rem; color: var(--green-muted); letter-spacing: 0.2em; text-transform: uppercase; background: var(--paper-dark); padding: 0.2rem 0.7rem; transform: rotate(-0.5deg); display: inline-block; }
-    .category-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); }
-    .category-line { flex: 1; height: 1.5px; background: linear-gradient(to right, var(--ink), transparent); opacity: 0.15; min-width: 20px; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; align-items: start; }
-    .pcard { background: white; padding: 1.4rem 1.5rem; position: relative; box-shadow: 2px 3px 10px rgba(0,0,0,0.07); transition: box-shadow 0.2s, transform 0.2s; border-left: 3px solid var(--green); }
-    .pcard:hover { box-shadow: 4px 6px 18px rgba(0,0,0,0.13); transform: translateY(-2px) rotate(0deg) !important; }
-    .pcard:nth-child(4n+1) { transform: rotate(-0.3deg); }
-    .pcard:nth-child(4n+2) { transform: rotate(0.4deg); }
-    .pcard:nth-child(4n+3) { transform: rotate(-0.2deg); }
-    .pcard:nth-child(4n+4) { transform: rotate(0.3deg); }
-    .pcard::before { content: ''; position: absolute; top: -10px; left: 18px; width: 50px; height: 18px; background: var(--tape); border: 1px solid rgba(150,190,150,0.4); }
-    .card-course { font-family: 'Caveat', cursive; font-size: 0.8rem; color: var(--green-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
-    .card-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.3; }
-    .card-desc { font-size: 0.82rem; color: #555; line-height: 1.7; margin-bottom: 0.85rem; }
-    .card-projects-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #999; margin-bottom: 0.4rem; }
-    .card-projects-list { list-style: none; margin-bottom: 0.85rem; }
-    .card-projects-list li { font-size: 0.78rem; color: #555; line-height: 1.6; padding-left: 0.9rem; position: relative; }
-    .card-projects-list li::before { content: '–'; position: absolute; left: 0; color: var(--green); }
-    .card-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-    .divider { height: 1.5px; background: linear-gradient(to right, transparent, var(--paper-darker), transparent); margin: 2.5rem 0; }
-    .empty-note { grid-column: 1 / -1; text-align: center; padding: 2rem; font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--green-muted); border: 1.5px dashed var(--paper-darker); }
-
-    .corner-fold { position: absolute; bottom: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 0 40px 40px; border-color: transparent transparent var(--paper-darker) transparent; }
-    .footer { background: var(--green); text-align: center; padding: 1.5rem; font-size: 0.75rem; letter-spacing: 0.15em; color: rgba(245,240,232,0.5); text-transform: uppercase; }
-
-    @media (max-width: 780px) {
-      .page-inner { padding: 0 1.5rem 2rem; }
-      .about-grid, .contact-inner { grid-template-columns: 1fr; }
-      .skills-grid, .project-grid { grid-template-columns: repeat(2, 1fr); }
-      .home-columns { grid-template-columns: 1fr; }
-      .home-nav { grid-template-columns: 1fr; }
-      .home-card.wide { grid-column: 1; }
-      nav { padding: 0.8rem 1rem; }
-      .nav-links a { padding: 0.5rem 0.65rem; font-size: 0.7rem; }
-    }
-  </style>
+  @media (prefers-reduced-motion:reduce){
+    .unfold{ animation:none !important; transform:none; opacity:1; }
+    .breathe{ animation:none !important; }
+    .panel.showing, body.on-site .site{ animation:none; }
+    *{ transition-duration:.01ms !important; }
+  }
+</style>
 </head>
-<body class="on-home">
+<body class="on-cover">
 
-<nav>
-  <span class="nav-logo" onclick="showTab('home')">Olivia Reiter</span>
-  <ul class="nav-links">
-    <li><a href="#" id="tab-home"     onclick="showTab('home');     return false;">Home</a></li>
-    <li><a href="#" id="tab-about"    onclick="showTab('about');    return false;">About</a></li>
-    <li><a href="#" id="tab-work"     onclick="showTab('work');     return false;">Work</a></li>
-    <li><a href="#" id="tab-projects" onclick="showTab('projects'); return false;">All Projects</a></li>
-    <li><a href="#" id="tab-skills"   onclick="showTab('skills');   return false;">Skills</a></li>
-    <li><a href="#" id="tab-contact"  onclick="showTab('contact');  return false;">Contact</a></li>
-  </ul>
-</nav>
+<div class="plate">
+  <span class="tick tl"></span><span class="tick tr"></span>
+  <span class="tick bl"></span><span class="tick br"></span>
 
-<div class="page">
-  <div class="torn-top"></div>
-  <div class="page-inner">
+  <!-- ═══════════════ COVER ═══════════════ -->
+  <div class="cover">
+   <div class="cover-inner">
+    <section class="welcome">
+      <h1>Welcome <em>in.</em></h1>
+      <p>Four wings, four places to land.</p>
+    </section>
 
-    <!-- ═══ HOME ═══════════════════════════════════ -->
-    <div class="tab-panel active" id="panel-home">
-      <div class="home-ruled"></div>
-      <div class="stamp">Portfolio<br>2026</div>
-      <div class="home-inner">
+    <main class="specimen">
+      <svg class="dragonfly" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg"
+           role="navigation" aria-label="Dragonfly navigation">
+        <defs>
+          <linearGradient id="g-mauve" x1="0" y1="0" x2="1" y2=".25">
+            <stop offset="0%" stop-color="#e0cfcb"/><stop offset="42%" stop-color="#ccb2b1"/><stop offset="100%" stop-color="#7d6288"/>
+          </linearGradient>
+          <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2=".25">
+            <stop offset="0%" stop-color="#cfdcea"/><stop offset="42%" stop-color="#a7bfd7"/><stop offset="100%" stop-color="#3c5790"/>
+          </linearGradient>
+          <linearGradient id="g-teal" x1="0" y1="0" x2="1" y2=".25">
+            <stop offset="0%" stop-color="#d0dbd4"/><stop offset="42%" stop-color="#a9beb6"/><stop offset="100%" stop-color="#2b625e"/>
+          </linearGradient>
+          <linearGradient id="g-moss" x1="0" y1="0" x2="1" y2=".25">
+            <stop offset="0%" stop-color="#dbdcb6"/><stop offset="42%" stop-color="#b6bd85"/><stop offset="100%" stop-color="#4e6a2b"/>
+          </linearGradient>
+          <linearGradient id="g-bark" x1="0" y1="0" x2="1" y2=".25">
+            <stop offset="0%" stop-color="#e0d5b6"/><stop offset="42%" stop-color="#c9b78d"/><stop offset="100%" stop-color="#6b5a2a"/>
+          </linearGradient>
+          <linearGradient id="g-eye" x1=".25" y1=".15" x2=".8" y2="1">
+            <stop offset="0%" stop-color="#8fb0cd"/><stop offset="55%" stop-color="#3c5790"/><stop offset="100%" stop-color="#22335a"/>
+          </linearGradient>
 
-        <div class="home-header">
-          <div class="home-label">✦ hello, I'm</div>
-          <h1 class="home-name">Olivia <em>Reiter</em></h1>
-          <div class="home-tagline">Computer Science · Florida State University</div>
-          <div class="home-sub"></div>
-        </div>
+          <pattern id="cells-a" width="17" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+            <path d="M0 0 H17 M0 0 V13" fill="none" stroke="#1c2620" stroke-width=".75"/>
+          </pattern>
+          <pattern id="cells-b" width="23" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(11)">
+            <path d="M0 0 H23 M0 0 V19" fill="none" stroke="#1c2620" stroke-width=".6"/>
+          </pattern>
 
-        <div class="home-divider">
-          <div class="home-divider-line"></div>
-          <div class="home-divider-label">✦ &nbsp;&nbsp; ✦</div>
-          <div class="home-divider-line r"></div>
-        </div>
+          <path id="wing-shape" d="M 3,0
+            C 52,-34 158,-64 262,-63
+            C 336,-62 390,-44 399,-17
+            C 404,-1 391,17 360,31
+            C 296,58 146,55 62,27
+            C 30,16 6,8 3,0 Z"/>
 
-        <div class="home-columns">
-          <div>
-            <div class="home-nav">
-              <div class="home-card" onclick="showTab('about')">
-                <div class="home-card-num">01</div>
-                <div class="home-card-title">About Me</div>
-                <div class="home-card-desc">Who I am, what I care about, and what I'm up to.</div>
-                <span class="home-card-arrow">→</span>
-              </div>
-              <div class="home-card" onclick="showTab('work')">
-                <div class="home-card-num">02</div>
-                <div class="home-card-title">Selected Work</div>
-                <div class="home-card-desc">Featured projects — ML, full-stack, and freelance.</div>
-                <span class="home-card-arrow">→</span>
-              </div>
-              <div class="home-card" onclick="showTab('projects')">
-                <div class="home-card-num">03</div>
-                <div class="home-card-title">All Projects</div>
-                <div class="home-card-desc">Coursework, side projects, and experiments.</div>
-                <span class="home-card-arrow">→</span>
-              </div>
-              <div class="home-card" onclick="showTab('skills')">
-                <div class="home-card-num">04</div>
-                <div class="home-card-title">Skills</div>
-                <div class="home-card-desc">Languages, frameworks, and tools I work with.</div>
-                <span class="home-card-arrow">→</span>
-              </div>
-              <div class="home-card wide" onclick="showTab('contact')">
-                <div class="home-card-num">05</div>
-                <div class="home-card-title">Get in Touch</div>
-                <div class="home-card-desc">Open to internships, collaborations, and cool conversations.</div>
-                <span class="home-card-arrow">→</span>
-              </div>
-            </div>
-            <div class="home-postit">open to internships &amp; cool projects ✦</div>
-          </div>
+          <clipPath id="clip-abdomen">
+            <path d="M 483,290 C 475,378 481,516 495,614 C 497,621 503,621 505,614 C 519,516 525,378 517,290 Z"/>
+          </clipPath>
 
-          <div class="news-column">
-            <div class="news-pin"></div>
-            <div class="news-header">
-              <span class="news-masthead">Latest Updates</span>
-              <span class="news-edition">Spring 2026</span>
-            </div>
-            <div class="news-rule"></div>
-            <div class="news-feed">
+          <g id="wing-detail">
+            <path class="vein" d="M 9,-3 C 92,-30 202,-47 312,-45 C 356,-44 387,-31 395,-17"/>
+            <path class="vein" d="M 9,1  C 92,-17 204,-31 322,-27 C 361,-26 385,-16 395,-10"/>
+            <path class="vein" d="M 9,4  C 92,-3 212,-11 332,-7  C 366,-6 385,-2 394,-2"/>
+            <path class="vein" d="M 9,7  C 92,11 212,16 331,16   C 363,16 381,10 391,3"/>
+            <path class="vein" d="M 9,10 C 92,25 202,36 301,36   C 341,36 369,25 383,14"/>
+            <path class="vein" d="M 9,13 C 82,37 182,50 261,50   C 301,50 341,41 362,28"/>
+            <path class="costa" d="M 3,0 C 52,-34 158,-64 262,-63 C 336,-62 390,-44 399,-17"/>
+            <path class="costa" d="M 152,-63 L 149,-47" stroke-width="1.8" opacity=".55"/>
+            <path class="stigma" d="M 330,-58 L 369,-50 L 367,-40 L 328,-48 Z"/>
+          </g>
 
-              <div class="news-item">
-                <div class="news-item-date">April 2026</div>
-                <div class="news-item-badge red">New</div>
-                <div class="news-item-title">Outstanding Undergraduate Recognition</div>
-                <div class="news-item-body">Named an Outstanding Undergraduate by FSU's Department of Modern Languages and Linguistics for Arabic and will be recognized at the department Honors Reception.</div>
-              </div>
+          <path id="leaf-shape" d="M 0,0
+            C -14,-22 -58,-40 -112,-34
+            C -146,-30 -166,-16 -174,-3
+            C -166,11 -146,26 -112,31
+            C -58,38 -14,22 0,0 Z"/>
+          <g id="leaf-veins">
+            <path class="leaf-vein" d="M -2,-1 C -60,1 -120,2 -172,-2"/>
+            <path class="leaf-vein" d="M -26,-4 C -44,-16 -60,-22 -76,-25"/>
+            <path class="leaf-vein" d="M -56,-2 C -72,-13 -88,-19 -104,-22"/>
+            <path class="leaf-vein" d="M -86,0 C -100,-10 -116,-15 -132,-17"/>
+            <path class="leaf-vein" d="M -116,1 C -128,-7 -142,-11 -154,-12"/>
+            <path class="leaf-vein" d="M -26,2 C -44,13 -60,19 -74,21"/>
+            <path class="leaf-vein" d="M -56,2 C -72,12 -88,17 -102,19"/>
+            <path class="leaf-vein" d="M -86,3 C -100,11 -114,15 -128,16"/>
+            <path class="leaf-vein" d="M -116,3 C -128,8 -140,11 -150,12"/>
+          </g>
+        </defs>
 
-              <div class="news-item">
-                <div class="news-item-date">April 2026</div>
-                <div class="news-item-badge">Research</div>
-                <div class="news-item-title">Research Paper Submission</div>
-                <div class="news-item-body">Assisted in the submission of a research paper on UBench, a defect-aware fabrication workbench combining computer vision and handheld sensing to make reclaimed wood accessible to non-expert makers.</div>
-              </div>
+        <g>
+          <path class="leg" d="M 481,214 C 452,224 430,242 415,232"/>
+          <path class="leg" d="M 480,240 C 448,252 428,272 410,264"/>
+          <path class="leg" d="M 482,264 C 452,280 436,302 418,298"/>
+          <path class="leg" d="M 519,214 C 548,224 570,242 585,232"/>
+          <path class="leg" d="M 520,240 C 552,252 572,272 590,264"/>
+          <path class="leg" d="M 518,264 C 548,280 564,302 582,298"/>
+        </g>
 
-              <div class="news-item">
-                <div class="news-item-date">March 2026</div>
-                <div class="news-item-badge">Milestone</div>
-                <div class="news-item-title">Graduate School Acceptance</div>
-                <div class="news-item-body">Received official acceptance to continue pursuing a project-based Master's of Science in Computer Science at FSU in Fall 2026</div>
-              </div>
+        <a class="wing w1" href="#about" data-tab="about" aria-label="About me">
+          <g transform="translate(474,222) rotate(19) scale(-1,1)">
+            <g class="unfold"><g class="breathe">
+              <use href="#wing-shape" class="wing-fill" fill="url(#g-mauve)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-a)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-b)"/>
+              <use href="#wing-detail"/>
+              <use href="#wing-shape" class="wing-edge"/>
+              <g transform="translate(211,7) scale(-1,1)">
+                <text class="wing-label" fill="#4c3b56" y="0">About me</text>
+                <path class="wing-rule" d="M -76,15 H 76" stroke="#4c3b56"/>
+              </g>
+            </g></g>
+          </g>
+        </a>
 
-            </div>
-          </div>
-        </div>
+        <a class="wing w2" href="#work" data-tab="work" aria-label="Selected work">
+          <g transform="translate(526,222) rotate(-19)">
+            <g class="unfold"><g class="breathe">
+              <use href="#wing-shape" class="wing-fill" fill="url(#g-blue)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-a)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-b)"/>
+              <use href="#wing-detail"/>
+              <use href="#wing-shape" class="wing-edge"/>
+              <g transform="translate(211,7)">
+                <text class="wing-label" fill="#27375d" y="0">Selected work</text>
+                <path class="wing-rule" d="M -104,15 H 104" stroke="#27375d"/>
+              </g>
+            </g></g>
+          </g>
+        </a>
 
-      </div>
+        <a class="wing w3" href="#projects" data-tab="projects" aria-label="All projects">
+          <g transform="translate(479,272) rotate(-13) scale(-1,1)">
+            <g class="unfold"><g class="breathe">
+              <use href="#wing-shape" class="wing-fill" fill="url(#g-teal)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-a)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-b)"/>
+              <use href="#wing-detail"/>
+              <use href="#wing-shape" class="wing-edge"/>
+              <g transform="translate(203,6) scale(-1,1)">
+                <text class="wing-label" fill="#1d423f" y="0">All projects</text>
+                <path class="wing-rule" d="M -88,15 H 88" stroke="#1d423f"/>
+              </g>
+            </g></g>
+          </g>
+        </a>
+
+        <a class="wing w4" href="#skills" data-tab="skills" aria-label="Skills">
+          <g transform="translate(521,272) rotate(13)">
+            <g class="unfold"><g class="breathe">
+              <use href="#wing-shape" class="wing-fill" fill="url(#g-moss)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-a)"/>
+              <use href="#wing-shape" class="wing-cells" fill="url(#cells-b)"/>
+              <use href="#wing-detail"/>
+              <use href="#wing-shape" class="wing-edge"/>
+              <g transform="translate(203,6)">
+                <text class="wing-label" fill="#33461b" y="0">Skills</text>
+                <path class="wing-rule" d="M -44,15 H 44" stroke="#33461b"/>
+              </g>
+            </g></g>
+          </g>
+        </a>
+
+        <g>
+          <circle cx="480" cy="168" r="21" fill="url(#g-eye)"/>
+          <circle cx="520" cy="168" r="21" fill="url(#g-eye)"/>
+          <circle cx="474" cy="161" r="4.4" fill="#e8eee9" opacity=".7"/>
+          <circle cx="514" cy="161" r="4.4" fill="#e8eee9" opacity=".7"/>
+          <ellipse class="body-ink" cx="500" cy="190" rx="24" ry="16"/>
+          <ellipse class="body-ink" cx="500" cy="246" rx="31" ry="52"/>
+          <path class="body-ink" d="M 483,290 C 475,378 481,516 495,614 C 497,621 503,621 505,614 C 519,516 525,378 517,290 Z"/>
+          <g clip-path="url(#clip-abdomen)">
+            <path class="segment" d="M 470,326 H 530"/>
+            <path class="segment" d="M 470,368 H 530"/>
+            <path class="segment" d="M 472,410 H 528"/>
+            <path class="segment" d="M 474,452 H 526"/>
+            <path class="segment" d="M 476,494 H 524"/>
+            <path class="segment" d="M 478,536 H 522"/>
+            <path class="segment" d="M 480,578 H 520"/>
+          </g>
+          <path class="leg" d="M 497,614 L 493,632" stroke-width="2.4"/>
+          <path class="leg" d="M 503,614 L 507,632" stroke-width="2.4"/>
+        </g>
+      </svg>
+
+      <ul class="wing-list">
+        <li><a href="#about" data-tab="about"><span class="chip"></span>About me</a></li>
+        <li><a href="#work" data-tab="work"><span class="chip"></span>Selected work</a></li>
+        <li><a href="#projects" data-tab="projects"><span class="chip"></span>All projects</a></li>
+        <li><a href="#skills" data-tab="skills"><span class="chip"></span>Skills</a></li>
+      </ul>
+    </main>
+
+    <div class="caption">
+      <div class="name">Olivia Reiter</div>
+      <div class="affil">Computer science at Florida State University</div>
+      <hr/>
+      <a class="contact" href="#contact" data-tab="contact">Get in touch</a>
+      <div class="place">Tallahassee, Florida &mdash; 2026</div>
+    </div>
+   </div>
+  </div>
+
+  <!-- ═══════════════ SITE ═══════════════ -->
+  <div class="site">
+    <div class="site-head">
+      <span class="who">Olivia Reiter</span>
+      <button class="to-cover" type="button">Back to the cover</button>
     </div>
 
-    <!-- ═══ ABOUT ════════════════════════════════ -->
-    <div class="tab-panel" id="panel-about">
-      <div class="section-wrap">
-        <div class="section-header">
-          <span class="section-num">01</span>
-          <h2 class="section-title">About Me</h2>
-          <span class="annotation">the basics →</span>
-          <div class="section-line"></div>
-        </div>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>I'm a CS student at FSU, currently contributing to <strong>research</strong> and leading a <strong>freelance full-stack development</strong> project creating a custom charm builder for e-commerce.</p>
-            <p>I'm interested in the development of AI and ML and how to use them effectively yet responsibly.</p>
-            <p>Outside of computer science, I enjoy travel and exploring. I studied in Valencia, Spain in Spring 2024, and have been to around 15 countries. Experiencing different cultures is one my passions and one of the main motivators for my interest in the Spanish and Arabic languages.</p>
-          </div>
-          <div class="clipping">
-            <div class="clipping-label">At a glance</div>
-            <ul class="clipping-list">
-              <li>FSU Computer Science</li>
-              <li>Full-Stack Development</li>
+    <div class="site-body">
+      <div class="panels">
+
+        <!-- ABOUT -->
+        <section class="panel" id="panel-about" aria-labelledby="h-about">
+          <h2 id="h-about">About me</h2>
+          <div class="lede">Computer science at Florida State University</div>
+          <p>I'm a CS student at FSU, currently contributing to research and leading a freelance full-stack project &mdash; a custom charm builder for an e-commerce shop.</p>
+          <p>I'm interested in how AI and machine learning get built, and in using them effectively without being careless about it.</p>
+          <p>Outside of computer science I travel as much as I can. I studied in Valencia, Spain in spring 2024 and have been to around fifteen countries. Getting to know different cultures is a large part of why I started learning Spanish and Arabic.</p>
+
+          <div class="aside">
+            <h3>At a glance</h3>
+            <ul class="glance">
+              <li>FSU computer science</li>
+              <li>Full-stack development</li>
               <li>MakeX Research Lab</li>
               <li>Responsible AI</li>
-              <li>Tallahassee, FL</li>
+              <li>Tallahassee, Florida</li>
             </ul>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ═══ WORK ══════════════════════════════════ -->
-    <div class="tab-panel" id="panel-work">
-      <div class="section-wrap">
-        <div class="section-header">
-          <span class="section-num">02</span>
-          <h2 class="section-title">Selected Work</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="projects">
-          <div class="project-card">
-            <div class="project-num">01</div>
-            <div>
-              <div class="project-title">F1 Race Winner Predictor</div>
-              <div class="project-desc">A predictive analytics platform simulating 2026 Formula 1 race outcomes using historical performance data, real-time weather forecasts, and new hybrid power unit regulations. Built with <strong>FastAPI</strong> and <strong>PostgreSQL</strong>, featuring an ML pipeline with regression models to forecast win probabilities based on tire compounds and pit-stop strategies.</div>
-              <div class="project-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Machine Learning</span><span class="tag">Capstone</span></div>
+          <div class="aside updates">
+            <h3>Recently</h3>
+            <div class="update">
+              <div class="when">April 2026</div>
+              <div class="what">Named an Outstanding Undergraduate for Arabic</div>
+              <p>Recognized by FSU's Department of Modern Languages and Linguistics, with an award at the department Honors Reception.</p>
+            </div>
+            <div class="update">
+              <div class="when">April 2026</div>
+              <div class="what">Research paper submitted</div>
+              <p>Assisted on a paper about UBench, a defect-aware fabrication workbench that combines computer vision and handheld sensing to make reclaimed wood usable by non-expert makers.</p>
+            </div>
+            <div class="update">
+              <div class="when">March 2026</div>
+              <div class="what">Accepted to graduate school</div>
+              <p>Continuing at FSU in fall 2026 for a project-based M.S. in computer science.</p>
             </div>
           </div>
-          <div class="project-card">
-            <div class="project-num">02</div>
-            <div>
-              <div class="project-title">Fraudulent Sales Detection System</div>
-              <div class="project-desc">A Temporal Graph Network that detects counterfeit products and fraudulent e-commerce trends by identifying evolving review patterns missed by static systems. Built with <strong>Python</strong> and <strong>PyTorch</strong>, featuring an NLP pipeline with TF-IDF and logistic regression — achieving 60.91% accuracy versus a 34.58% static baseline.</div>
-              <div class="project-tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">NLP</span><span class="tag">Graph Networks</span><span class="tag">Database Systems</span></div>
-            </div>
-          </div>
-          <div class="project-card">
-            <div class="project-num">03</div>
-            <div>
-              <div class="project-title">Patient Management System</div>
-              <div class="project-desc">A <strong>full-stack</strong> healthcare administration app managing synchronized records for patients, physicians, and appointments across web and desktop interfaces. Built with <strong>C#</strong> and <strong>.NET</strong> using a RESTful API, Entity Framework for persistence, and a MAUI frontend with MVVM architecture — featuring real-time appointment conflict detection via LINQ.</div>
-              <div class="project-tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">MAUI</span><span class="tag">Entity Framework</span><span class="tag">Full Stack</span></div>
-            </div>
-          </div>
-          <div class="project-card">
-            <div class="project-num">04</div>
-            <div>
-              <div class="project-title">Charm Builder — Freelance</div>
-              <div class="project-desc">An interactive product customizer letting customers build personalized charm necklaces via drag-and-drop with real-time visual preview and dynamic pricing. Built with <strong>React</strong> and <strong>Flask</strong>, featuring React DnD for placement, PostgreSQL for product data, and URL-based state persistence to preserve designs across sessions.</div>
-              <div class="project-tags"><span class="tag">React</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">Full Stack</span><span class="tag">Freelance</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="videos-soon">✦ project videos &amp; demos coming soon ✦</div>
-      </div>
-    </div>
+        </section>
 
-    <!-- ═══ ALL PROJECTS ══════════════════════════ -->
-    <div class="tab-panel" id="panel-projects">
-      <div class="projects-page-header">
-        <div class="ruled-lines"></div>
-        <div class="stamp">class<br>projects</div>
-        <div style="position:relative;z-index:2;">
-          <div class="breadcrumb" onclick="showTab('home')">← home</div>
-          <h1 class="page-title">All<br><em>Projects</em></h1>
-          <div class="page-subtitle">Coursework · Side Projects</div>
-        </div>
-      </div>
-      <div class="filter-bar">
-        <span class="filter-label">filter by →</span>
-        <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
-        <button class="filter-btn" onclick="filterCards('coursework', this)">Coursework</button>
-        <button class="filter-btn" onclick="filterCards('personal', this)">Personal</button>
-        <button class="filter-btn" onclick="filterCards('web', this)">Web</button>
-        <button class="filter-btn" onclick="filterCards('ml', this)">ML / Data</button>
-        <button class="filter-btn" onclick="filterCards('systems', this)">Systems</button>
-      </div>
-      <div class="category-section">
-        <div class="category-header">
-          <span class="category-label">coursework</span>
-          <h2 class="category-title">Class Projects</h2>
-          <div class="category-line"></div>
-        </div>
-        <div class="project-grid">
-          <div class="pcard" data-tags="coursework web systems">
-            <div class="card-course">COP 4521 · Secure, Parallel and Distributed Applications · Fall 2025</div>
-            <div class="card-title">Baking Contest Management System</div>
-            <div class="card-desc">A full-stack Flask web app with session-based login, Fernet encryption for sensitive user data, and role-based access control across three security levels. Features client-side JS validation, a SQLite backend, and views for managing users, contest entries, and results.</div>
-            <div class="card-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">JavaScript</span><span class="tag">Encryption</span><span class="tag outline">Full Stack</span></div>
+        <!-- SELECTED WORK -->
+        <section class="panel" id="panel-work" aria-labelledby="h-work">
+          <h2 id="h-work">Selected work</h2>
+          <div class="lede">Four projects I'd point at first</div>
+
+          <article class="entry">
+            <h3>F1 race winner predictor</h3>
+            <div class="meta">Capstone, 2026</div>
+            <p>A predictive analytics platform that simulates 2026 Formula 1 race outcomes from historical performance data, live weather forecasts, and the new hybrid power unit regulations. The ML pipeline uses regression models to forecast win probability from tire compounds and pit-stop strategy.</p>
+            <div class="stack">Python, FastAPI, PostgreSQL, machine learning</div>
+          </article>
+
+          <article class="entry">
+            <h3>Fraudulent sales detection</h3>
+            <div class="meta">Database systems, 2025</div>
+            <p>A temporal graph network that catches counterfeit products and fraudulent e-commerce trends by tracking how review patterns change over time &mdash; signals a static system misses entirely. The NLP pipeline pairs TF-IDF with logistic regression and reached 60.91% accuracy against a 34.58% static baseline.</p>
+            <div class="stack">Python, PyTorch, NLP, graph networks</div>
+          </article>
+
+          <article class="entry">
+            <h3>Patient management system</h3>
+            <div class="meta">Full-stack coursework, 2025</div>
+            <p>A healthcare administration app that keeps patient, physician, and appointment records in sync across a web interface and a desktop one. Built on a RESTful API with Entity Framework for persistence and a MAUI frontend using MVVM, including real-time appointment conflict detection through LINQ.</p>
+            <div class="stack">C#, .NET, MAUI, Entity Framework</div>
+          </article>
+
+          <article class="entry">
+            <h3>Charm builder</h3>
+            <div class="meta">Freelance, ongoing</div>
+            <p>An interactive product customizer that lets customers build personalized charm necklaces by dragging pieces onto a chain, with live visual preview and pricing that updates as they go. Designs persist in the URL, so a half-finished necklace survives a closed tab.</p>
+            <div class="stack">React, Flask, PostgreSQL, React DnD</div>
+          </article>
+        </section>
+
+        <!-- ALL PROJECTS -->
+        <section class="panel" id="panel-projects" aria-labelledby="h-projects">
+          <h2 id="h-projects">All projects</h2>
+          <div class="lede">Coursework, side projects, and experiments</div>
+
+          <div class="filters" role="group" aria-label="Filter projects">
+            <span class="lbl">Show</span>
+            <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+            <button type="button" data-filter="coursework" aria-pressed="false">Coursework</button>
+            <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+            <button type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button type="button" data-filter="ml" aria-pressed="false">ML &amp; data</button>
+            <button type="button" data-filter="systems" aria-pressed="false">Systems</button>
           </div>
-          <div class="pcard" data-tags="coursework systems">
-            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-            <div class="card-title">Euclidean GCD in x86-64 Assembly</div>
-            <div class="card-desc">Command-line program implementing the Euclidean GCD algorithm in x86-64 NASM assembly. Takes two integers as arguments and returns their greatest common divisor via repeated division — manually handling argument parsing, integer I/O, and register management.</div>
-            <div class="card-tags"><span class="tag">x86-64 Assembly</span><span class="tag">NASM</span><span class="tag outline">Algorithms</span><span class="tag outline">Systems</span></div>
+
+          <div class="project-list">
+            <article class="entry" data-tags="coursework web systems">
+              <h3>Baking contest management system</h3>
+              <div class="meta">COP 4521 &mdash; Secure, Parallel and Distributed Applications, fall 2025</div>
+              <p>A Flask web app with session-based login, Fernet encryption for sensitive user data, and role-based access control across three permission levels. Protected routes enforce what each level can see, over a SQLite backend with client-side validation.</p>
+              <div class="stack">Python, Flask, SQLite, JavaScript, encryption</div>
+            </article>
+
+            <article class="entry" data-tags="coursework systems">
+              <h3>Euclidean GCD in x86-64 assembly</h3>
+              <div class="meta">COP 4020 &mdash; Programming Languages, fall 2025</div>
+              <p>A command-line program implementing the Euclidean algorithm in NASM assembly, handling argument parsing, integer I/O, and register management by hand across several linked modules.</p>
+              <div class="stack">x86-64 assembly, NASM</div>
+            </article>
+
+            <article class="entry" data-tags="coursework systems">
+              <h3>Flex lexer for a toy language</h3>
+              <div class="meta">COP 4020 &mdash; Programming Languages, fall 2025</div>
+              <p>A lexical analyzer that scans a custom language into a labeled token stream, recognizing keywords, punctuation, and identifiers and reporting the line each one came from. The first stage of a compiler pipeline.</p>
+              <div class="stack">Flex, C</div>
+            </article>
+
+            <article class="entry" data-tags="coursework systems">
+              <h3>Random order generator, C++ against Racket</h3>
+              <div class="meta">COP 4020 &mdash; Programming Languages, fall 2025</div>
+              <p>The same generator written twice, once imperatively and once functionally, to put the two paradigms side by side. It combines actors, actions, and items into random orders until a sentinel value ends the loop.</p>
+              <div class="stack">C++, Racket</div>
+            </article>
+
+            <article class="entry" data-tags="coursework systems">
+              <h3>Recursive descent parser with parse tree output</h3>
+              <div class="meta">COP 4020 &mdash; Programming Languages, fall 2025</div>
+              <p>Extended a recursive descent parser in C for a toy calculator language, adding goto and location statements, and emitting Graphviz digraph code so the parse trees can actually be looked at.</p>
+              <div class="stack">C, Flex, Graphviz</div>
+            </article>
+
+            <article class="entry" data-tags="coursework systems">
+              <h3>Pollard's rho factorization in four languages</h3>
+              <div class="meta">COP 4020 &mdash; Programming Languages, fall 2025</div>
+              <p>Knuth's Algorithm B for Pollard's rho prime factorization, written in C with GMP, Gauche Scheme, Go, and OCaml with Zarith &mdash; comparing imperative, functional, and concurrent approaches to one number theory problem.</p>
+              <div class="stack">C, Scheme, Go, OCaml</div>
+            </article>
+
+            <article class="entry" data-tags="coursework systems">
+              <h3>Palindrome and pattern finder</h3>
+              <div class="meta">COP 4020 &mdash; Programming Languages, fall 2025</div>
+              <p>A Bash script using extended regular expressions with back-references to pull 5, 6, and 7-letter palindromes out of a dictionary word list, along with words containing repeated doubled letters.</p>
+              <div class="stack">Bash, regex</div>
+            </article>
+
+            <article class="entry" data-tags="coursework systems ml">
+              <h3>Parallel prisoner's dilemma simulation</h3>
+              <div class="meta">COP 4521 &mdash; Secure, Parallel and Distributed Applications, fall 2025</div>
+              <p>Parallelized a grid-based prisoner's dilemma using Python multiprocessing with domain decomposition and double-buffering, distributing row chunks across workers with shared memory and barriers. Roughly 10x faster than the sequential version at 16 processes.</p>
+              <div class="stack">Python, multiprocessing</div>
+            </article>
+
+            <article class="entry" data-tags="personal web">
+              <h3>Responsive web design certification</h3>
+              <div class="meta">freeCodeCamp, 2025</div>
+              <p>Five projects covering HTML and CSS fundamentals through modern layout, built around responsive design and accessibility practice.</p>
+              <ul>
+                <li>Survey form &mdash; accessible, validated form design</li>
+                <li>Tribute page &mdash; semantic structure and typography</li>
+                <li>Technical documentation page &mdash; multi-section responsive layout</li>
+                <li>Product landing page &mdash; Flexbox layout with navigation and media</li>
+                <li>Personal portfolio page &mdash; CSS Grid and breakpoints</li>
+              </ul>
+              <div class="stack">HTML, CSS, Flexbox, CSS Grid</div>
+            </article>
           </div>
-          <div class="pcard" data-tags="coursework systems">
-            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-            <div class="card-title">Flex Lexer for a Toy Language</div>
-            <div class="card-desc">A lexical analyzer built with Flex that tokenizes a custom programming language — recognizing keywords, punctuation, and identifiers, and printing each token with its line number. Implements the first stage of a compiler pipeline.</div>
-            <div class="card-tags"><span class="tag">Flex</span><span class="tag">C</span><span class="tag outline">Compilers</span><span class="tag outline">Systems</span></div>
-          </div>
-          <div class="pcard" data-tags="coursework systems">
-            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-            <div class="card-title">Random Order Generator: C++ vs Racket</div>
-            <div class="card-desc">The same random order generator implemented in both C++ and Racket — comparing imperative and functional programming paradigms side by side. Randomly combines actors, actions, and items into orders until a sentinel value terminates the loop.</div>
-            <div class="card-tags"><span class="tag">C++</span><span class="tag">Racket</span><span class="tag outline">Functional</span><span class="tag outline">Comparative</span></div>
-          </div>
-          <div class="pcard" data-tags="coursework systems">
-            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-            <div class="card-title">Recursive Descent Parser with Parse Tree Visualization</div>
-            <div class="card-desc">Extended a recursive descent parser in C for a toy calculator language — adding support for goto and location statements — and outputting Graphviz digraph code to render visual parse trees.</div>
-            <div class="card-tags"><span class="tag">C</span><span class="tag">Flex</span><span class="tag">Graphviz</span><span class="tag outline">Compilers</span><span class="tag outline">Parsing</span></div>
-          </div>
-          <div class="pcard" data-tags="coursework systems">
-            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-            <div class="card-title">Pollard's Rho Factorization: Four Languages</div>
-            <div class="card-desc">Knuth's Algorithm B for Pollard's Rho prime factorization implemented in C, Gauche Scheme, Go, and OCaml — comparing imperative, functional, and concurrent paradigms applied to the same number theory algorithm.</div>
-            <div class="card-tags"><span class="tag">C</span><span class="tag">Scheme</span><span class="tag">Go</span><span class="tag">OCaml</span><span class="tag outline">Number Theory</span><span class="tag outline">Comparative</span></div>
-          </div>
-          <div class="pcard" data-tags="coursework systems">
-            <div class="card-course">COP4020 · Programming Languages · Fall 2025</div>
-            <div class="card-title">Palindrome &amp; Pattern Finder with Regex</div>
-            <div class="card-desc">Bash script using extended regular expressions with back-references to find 5, 6, and 7-letter palindromes, words with repeated doubled letters, and words with 3+ doubled characters — all searched against a dictionary word list.</div>
-            <div class="card-tags"><span class="tag">Bash</span><span class="tag">Regex</span><span class="tag outline">Pattern Matching</span><span class="tag outline">Systems</span></div>
-          </div>
-          <div class="pcard" data-tags="coursework systems ml">
-            <div class="card-course">COP4521 · Secure, Parallel and Distributed Applications · Fall 2025</div>
-            <div class="card-title">Parallel Prisoner's Dilemma Simulation</div>
-            <div class="card-desc">Parallelized a grid-based Prisoner's Dilemma simulation using Python multiprocessing with domain decomposition and double-buffering — achieving up to 10x speedup with 16 processes over the sequential baseline.</div>
-            <div class="card-tags"><span class="tag">Python</span><span class="tag">Multiprocessing</span><span class="tag outline">Parallel Computing</span><span class="tag outline">Game Theory</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="category-section">
-        <div class="category-header">
-          <span class="category-label">personal</span>
-          <h2 class="category-title">Side Projects &amp; Experiments</h2>
-          <div class="category-line"></div>
-        </div>
-        <div class="project-grid">
-          <div class="pcard" data-tags="personal web">
-            <div class="card-course">freeCodeCamp · Legacy Responsive Web Design Certification · 2025</div>
-            <div class="card-title">Responsive Web Design — 5 Certified Projects</div>
-            <div class="card-desc">Completed a certification covering HTML and CSS fundamentals through modern layout techniques. Built five projects demonstrating responsive design, accessibility best practices, and real-world UI patterns.</div>
-            <div class="card-projects-label">Certification Projects</div>
-            <ul class="card-projects-list">
-              <li>Survey Form — accessible, validated HTML form design</li>
-              <li>Tribute Page — semantic HTML structure and typography</li>
-              <li>Technical Documentation Page — multi-section responsive layout</li>
-              <li>Product Landing Page — Flexbox layout with navigation and media</li>
-              <li>Personal Portfolio Webpage — CSS Grid, responsive breakpoints</li>
+
+          <div class="empty" hidden>Nothing in that category yet.</div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="panel" id="panel-skills" aria-labelledby="h-skills">
+          <h2 id="h-skills">Skills</h2>
+          <div class="lede">What I reach for</div>
+
+          <div class="group">
+            <h3>Languages</h3>
+            <ul class="items">
+              <li>Python</li><li>C</li><li>C++</li><li>C#</li><li>JavaScript</li>
+              <li>Go</li><li>x86-64 assembly</li><li>HTML &amp; CSS</li>
             </ul>
-            <div class="card-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Flexbox</span><span class="tag">CSS Grid</span><span class="tag outline">Accessibility</span><span class="tag outline">Responsive Design</span></div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ═══ SKILLS ════════════════════════════════ -->
-    <div class="tab-panel" id="panel-skills">
-      <div class="section-wrap">
-        <div class="section-header">
-          <span class="section-num">03</span>
-          <h2 class="section-title">Skills</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-item">C++</div><div class="skill-item">C</div><div class="skill-item">SQLite</div>
-          <div class="skill-item">Assembly (x86-64)</div><div class="skill-item">Parallel Computing</div><div class="skill-item">HTML / CSS</div>
-          <div class="skill-item">JavaScript</div><div class="skill-item">React</div><div class="skill-item">Python</div>
-          <div class="skill-item">C# / .NET</div><div class="skill-item">Flask</div><div class="skill-item">FastAPI</div>
-          <div class="skill-item">Node.js</div><div class="skill-item">PostgreSQL</div><div class="skill-item">PyTorch</div>
-          <div class="skill-item">Machine Learning</div><div class="skill-item">NLP</div><div class="skill-item">Full Stack Dev</div>
-          <div class="skill-item">Git / GitHub</div><div class="skill-item">Figma</div><div class="skill-item">Go</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ═══ CONTACT ═══════════════════════════════ -->
-    <div class="tab-panel" id="panel-contact">
-      <div class="section-wrap">
-        <div class="section-header">
-          <span class="section-num">04</span>
-          <h2 class="section-title">Get in Touch</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="contact-inner">
-          <div>
-            <p class="contact-text">I'm always open to new opportunities, collaborations, and conversations. Check out my work on GitHub or connect with me on LinkedIn!</p>
+          <div class="group">
+            <h3>Frameworks and libraries</h3>
+            <ul class="items">
+              <li>React</li><li>Flask</li><li>FastAPI</li><li>Node.js</li><li>.NET</li><li>PyTorch</li>
+            </ul>
           </div>
-          <div class="social-card">
-            <div class="social-card-title">Find me here</div>
-            <div class="social-links">
-              <a class="social-link" href="https://github.com/or22a">GitHub</a>
-              <a class="social-link" href="https://www.linkedin.com/in/olivia-reiter/">LinkedIn</a>
-            </div>
+          <div class="group">
+            <h3>Data and machine learning</h3>
+            <ul class="items">
+              <li>PostgreSQL</li><li>SQLite</li><li>Machine learning</li><li>Natural language processing</li>
+            </ul>
           </div>
-        </div>
-      </div>
-    </div>
+          <div class="group">
+            <h3>Practice</h3>
+            <ul class="items">
+              <li>Full-stack development</li><li>Parallel computing</li><li>Git and GitHub</li><li>Figma</li>
+            </ul>
+          </div>
+        </section>
 
-    <div class="corner-fold"></div>
+        <!-- CONTACT -->
+        <section class="panel" id="panel-contact" aria-labelledby="h-contact">
+          <h2 id="h-contact">Get in touch</h2>
+          <div class="lede">Open to internships, collaborations, and conversations</div>
+          <p>If you're working on something interesting, or you just want to talk about it, I'd like to hear from you.</p>
+          <ul class="reach">
+            <li>
+              <a href="https://github.com/or22a">GitHub</a>
+              <span class="handle">github.com/or22a</span>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/olivia-reiter/">LinkedIn</a>
+              <span class="handle">linkedin.com/in/olivia-reiter</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- leaf nav -->
+      <nav class="stem-nav" aria-label="Sections">
+        <svg viewBox="0 0 210 500" xmlns="http://www.w3.org/2000/svg">
+          <path class="stem" d="M 193,10 C 186,120 197,270 189,478"/>
+          <g>
+            <path class="petiole" d="M 191,48 L 174,50"/>
+            <path class="petiole" d="M 192,140 L 175,143"/>
+            <path class="petiole" d="M 193,232 L 176,234"/>
+            <path class="petiole" d="M 193,324 L 176,327"/>
+            <path class="petiole" d="M 192,416 L 175,418"/>
+          </g>
+
+          <a class="leaf" href="#about" data-tab="about" aria-label="About me">
+            <g transform="translate(176,50) rotate(-16)">
+              <g class="leaf-turn">
+                <use href="#leaf-shape" class="leaf-fill" fill="url(#g-mauve)"/>
+                <use href="#leaf-veins"/>
+                <use href="#leaf-shape" class="leaf-edge"/>
+                <text class="leaf-label" fill="#4c3b56" x="-92" y="5">About me</text>
+              </g>
+            </g>
+          </a>
+
+          <a class="leaf" href="#work" data-tab="work" aria-label="Selected work">
+            <g transform="translate(177,143) rotate(-9)">
+              <g class="leaf-turn">
+                <use href="#leaf-shape" class="leaf-fill" fill="url(#g-blue)"/>
+                <use href="#leaf-veins"/>
+                <use href="#leaf-shape" class="leaf-edge"/>
+                <text class="leaf-label" fill="#27375d" x="-94" y="5">Selected work</text>
+              </g>
+            </g>
+          </a>
+
+          <a class="leaf" href="#projects" data-tab="projects" aria-label="All projects">
+            <g transform="translate(178,234) rotate(-18)">
+              <g class="leaf-turn">
+                <use href="#leaf-shape" class="leaf-fill" fill="url(#g-teal)"/>
+                <use href="#leaf-veins"/>
+                <use href="#leaf-shape" class="leaf-edge"/>
+                <text class="leaf-label" fill="#1d423f" x="-92" y="5">All projects</text>
+              </g>
+            </g>
+          </a>
+
+          <a class="leaf" href="#skills" data-tab="skills" aria-label="Skills">
+            <g transform="translate(178,327) rotate(-11)">
+              <g class="leaf-turn">
+                <use href="#leaf-shape" class="leaf-fill" fill="url(#g-moss)"/>
+                <use href="#leaf-veins"/>
+                <use href="#leaf-shape" class="leaf-edge"/>
+                <text class="leaf-label" fill="#33461b" x="-92" y="5">Skills</text>
+              </g>
+            </g>
+          </a>
+
+          <a class="leaf" href="#contact" data-tab="contact" aria-label="Get in touch">
+            <g transform="translate(177,418) rotate(-15)">
+              <g class="leaf-turn">
+                <use href="#leaf-shape" class="leaf-fill" fill="url(#g-bark)"/>
+                <use href="#leaf-veins"/>
+                <use href="#leaf-shape" class="leaf-edge"/>
+                <text class="leaf-label" fill="#45391a" x="-92" y="5">Get in touch</text>
+              </g>
+            </g>
+          </a>
+        </svg>
+      </nav>
+
+    </div>
   </div>
-  <div class="torn-bottom"></div>
 </div>
 
-<div class="footer">© 2026 Olivia Reiter</div>
-
 <script>
-  function showTab(name, pushState) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-    document.getElementById('panel-' + name).classList.add('active');
-    var tab = document.getElementById('tab-' + name);
-    if (tab) tab.classList.add('active');
-    if (name === 'home') {
-      document.body.classList.add('on-home');
+(function(){
+  var TABS = ['about','work','projects','skills','contact'];
+  var ACCENT = {
+    about:'#7d6288', work:'#3c5790', projects:'#2b625e',
+    skills:'#4e6a2b', contact:'#6b5a2a'
+  };
+  var body = document.body;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // history is unavailable in some contexts (srcdoc iframes, some file:// setups).
+  // Navigation still works there; only the URL stops updating.
+  function nav(method, tab){
+    try{
+      history[method]({tab:tab}, '', tab ? '#' + tab : location.pathname);
+    }catch(e){ /* no URL updates here */ }
+  }
+
+  function paint(tab){
+    document.querySelectorAll('.panel').forEach(function(p){
+      p.classList.toggle('showing', p.id === 'panel-' + tab);
+    });
+    document.querySelectorAll('.leaf').forEach(function(l){
+      var on = l.getAttribute('data-tab') === tab;
+      l.classList.toggle('current', on);
+      if(on){ l.setAttribute('aria-current','page'); } else { l.removeAttribute('aria-current'); }
+    });
+    document.documentElement.style.setProperty('--accent', ACCENT[tab]);
+  }
+
+  function openTab(tab, push){
+    if(TABS.indexOf(tab) === -1) return;
+    var fromCover = body.classList.contains('on-cover');
+    if(push !== false){ nav('pushState', tab); }
+
+    if(fromCover && !reduce){
+      body.classList.add('leaving');
+      setTimeout(function(){
+        body.classList.remove('on-cover','leaving');
+        body.classList.add('on-site');
+        paint(tab);
+        window.scrollTo(0,0);
+      }, 560);
     } else {
-      document.body.classList.remove('on-home');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (pushState !== false) {
-      var url = name === 'home' ? '/' : ('/#' + name);
-      history.pushState({ tab: name }, '', url);
+      body.classList.remove('on-cover','leaving');
+      body.classList.add('on-site');
+      paint(tab);
+      window.scrollTo(0,0);
     }
   }
 
-  // Handle browser back/forward
-  window.addEventListener('popstate', function(e) {
-    var name = (e.state && e.state.tab) ? e.state.tab : 'home';
-    showTab(name, false);
+  function toCover(push){
+    if(push !== false){ nav('pushState', null); }
+    body.classList.remove('on-site','leaving');
+    body.classList.add('on-cover');
+    window.scrollTo(0,0);
+  }
+
+  function tabFrom(node){
+    while(node && node !== document){
+      if(node.getAttribute && node.getAttribute('data-tab')) return node.getAttribute('data-tab');
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  document.addEventListener('click', function(e){
+    var target = e.target.correspondingUseElement || e.target;
+    var tab = tabFrom(target);
+    if(tab){ e.preventDefault(); openTab(tab); return; }
+    var n = target;
+    while(n && n !== document){
+      if(n.classList && n.classList.contains('to-cover')){ e.preventDefault(); toCover(); return; }
+      n = n.parentNode;
+    }
   });
 
-  // Set initial history state
-  history.replaceState({ tab: 'home' }, '', window.location.pathname);
+  window.addEventListener('popstate', function(e){
+    var tab = (e.state && e.state.tab) || (location.hash || '').replace('#','');
+    if(TABS.indexOf(tab) !== -1){ openTab(tab, false); } else { toCover(false); }
+  });
 
-  function filterCards(category, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.pcard').forEach(card => {
-      const tags = card.getAttribute('data-tags') || '';
-      card.style.display = (category === 'all' || tags.includes(category)) ? '' : 'none';
-    });
-    document.querySelectorAll('.project-grid').forEach(grid => {
-      const visible = [...grid.children].some(c => c.style.display !== 'none' && !c.classList.contains('empty-note'));
-      let empty = grid.querySelector('.empty-note');
-      if (!visible) {
-        if (!empty) { empty = document.createElement('div'); empty.className = 'empty-note'; empty.textContent = 'no projects in this category yet ✦'; grid.appendChild(empty); }
-      } else if (empty) empty.remove();
-    });
+  var start = (location.hash || '').replace('#','');
+  if(TABS.indexOf(start) !== -1){
+    body.classList.remove('on-cover');
+    body.classList.add('on-site');
+    paint(start);
+    nav('replaceState', start);
+  } else {
+    nav('replaceState', null);
   }
+
+  var filterBtns = document.querySelectorAll('.filters button');
+  var empty = document.querySelector('#panel-projects .empty');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter'), shown = 0;
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+      document.querySelectorAll('#panel-projects .project-list .entry').forEach(function(card){
+        var tags = card.getAttribute('data-tags') || '';
+        var on = (f === 'all' || tags.indexOf(f) !== -1);
+        card.hidden = !on;
+        if(on){ shown++; }
+      });
+      empty.hidden = shown > 0;
+    });
+  });
+})();
 </script>
 </body>
 </html>
