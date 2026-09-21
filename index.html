@@ -388,6 +388,47 @@
   }
   .reach .handle{ display:block; font-family:'Instrument Sans',sans-serif; font-size:.8rem; color:var(--ink-faint); margin-top:.1rem; }
 
+  /* ── contact form ── */
+  .note-form{ position:relative; margin-top:1.6rem; display:grid; gap:1.1rem; max-width:34rem; }
+  .note-form label{
+    display:block;
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 40, 'WONK' 0, 'opsz' 30;
+    font-style:italic; font-size:.95rem; color:var(--ink-soft);
+  }
+  .note-form input, .note-form textarea{
+    display:block; width:100%; margin-top:.35rem;
+    font-family:'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size:1rem; line-height:1.5; color:var(--ink);
+    background:rgba(245,240,225,.55);
+    border:1px solid var(--hair); border-radius:0;
+    padding:.6rem .75rem;
+    transition:border-color .2s, background-color .2s;
+  }
+  .note-form textarea{ min-height:9rem; resize:vertical; }
+  .note-form input:focus, .note-form textarea:focus{
+    outline:2px solid var(--accent); outline-offset:1px;
+    border-color:var(--accent); background:rgba(245,240,225,.85);
+  }
+  .note-form .send{ display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .note-form button{
+    font-family:'Fraunces', Georgia, serif;
+    font-variation-settings:'SOFT' 50, 'WONK' 1, 'opsz' 60;
+    font-size:1.02rem; color:var(--wash-lift);
+    background:var(--ink); border:0; border-radius:0;
+    padding:.65rem 1.35rem; cursor:pointer;
+    transition:background-color .2s;
+  }
+  .note-form button:hover{ background:var(--accent); }
+  .note-form button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .note-form button:disabled{ opacity:.6; cursor:default; }
+  .form-status{ font-size:.88rem; color:var(--ink-soft); }
+  .form-status.ok{ color:var(--teal-deep); }
+  .form-status.err{ color:var(--rose-deep); }
+  .form-fine{ font-size:.8rem !important; line-height:1.6 !important; color:var(--ink-faint) !important; margin-top:0 !important; }
+  /* honeypot: off-screen for people, still filled in by most spam bots */
+  .hp{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+
   @media (max-width:860px){
     .site-body{ grid-template-columns:1fr; gap:1.6rem; }
     .stem-nav{ position:static; order:-1; }
@@ -497,6 +538,8 @@
       <div class="affil">Computer science at Florida State University</div>
       <hr/>
       <a class="contact" href="#travel" data-tab="travel">Travel</a>
+      <span class="sep">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+      <a class="contact" href="/resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute;</a>
       <span class="sep">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
       <a class="contact" href="#contact" data-tab="contact">Get in touch</a>
       <div class="place">Tallahassee, Florida &mdash; 2026</div>
@@ -1737,7 +1780,37 @@
           <h2 id="h-contact">Get in touch</h2>
           <div class="lede">Open to internships, collaborations, and conversations</div>
           <p>If you're working on something interesting, or you just want to talk about it, I'd like to hear from you.</p>
+
+          <form class="note-form" id="contact-form" action="https://formspree.io/f/xvkgagpk" method="POST">
+            <div>
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"/>
+            </div>
+            <div>
+              <label for="cf-email">Your email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"/>
+            </div>
+            <div>
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" required maxlength="5000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="cf-gotcha">Leave this field empty</label>
+              <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"/>
+            </div>
+            <input type="hidden" name="_subject" value="New message from livfr.com"/>
+            <div class="send">
+              <button type="submit">Send message</button>
+              <span class="form-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="form-fine">Your name, email, and message come to me through Formspree and are used only to reply. <a href="#privacy" data-tab="privacy">Privacy notice</a></p>
+          </form>
+
           <ul class="reach">
+            <li>
+              <a href="/resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute;</a>
+              <span class="handle">PDF, updated September 2026</span>
+            </li>
             <li>
               <a href="https://github.com/or22a">GitHub</a>
               <span class="handle">github.com/or22a</span>
@@ -1747,6 +1820,30 @@
               <span class="handle">linkedin.com/in/olivia-reiter</span>
             </li>
           </ul>
+        </section>
+
+        <!-- PRIVACY -->
+        <section class="panel" id="panel-privacy" aria-labelledby="h-privacy">
+          <h2 id="h-privacy">Privacy notice</h2>
+          <div class="lede">Last updated September 2026</div>
+          <p>This is a personal portfolio. The only personal information it asks for is what you type into the contact form.</p>
+
+          <div class="group">
+            <h3>What the contact form collects</h3>
+            <p>Your name, your email address, and your message. The form is run by Formspree, which receives your submission, stores it in my Formspree account, and emails it to me.</p>
+          </div>
+          <div class="group">
+            <h3>How it's used</h3>
+            <p>Only to read your message and reply to you. I don't sell or share it, add you to a mailing list, or use it for anything else.</p>
+          </div>
+          <div class="group">
+            <h3>Other services this site uses</h3>
+            <p>The site is hosted on Vercel, which keeps standard server logs, such as IP addresses, as any web host does. Its fonts load from Google Fonts, so your browser contacts Google's servers when the page opens. This site doesn't set its own cookies or run analytics.</p>
+          </div>
+          <div class="group">
+            <h3>Deleting your message</h3>
+            <p>To have your message and details deleted, send a note through the <a href="#contact" data-tab="contact">contact form</a> asking me to remove them, and I'll delete them from Formspree and my inbox.</p>
+          </div>
         </section>
 
       </div>
@@ -1819,10 +1916,10 @@
 
 <script>
 (function(){
-  var TABS = ['about','work','projects','skills','travel','contact'];
+  var TABS = ['about','work','projects','skills','travel','contact','privacy'];
   var ACCENT = {
     about:'#7d6288', work:'#3c5790', projects:'#2b625e',
-    skills:'#4e6a2b', travel:'#8a4f5f', contact:'#6b5a2a'
+    skills:'#4e6a2b', travel:'#8a4f5f', contact:'#6b5a2a', privacy:'#6b5a2a'
   };
   var body = document.body;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1965,6 +2062,51 @@
       empty.hidden = shown > 0;
     });
   });
+
+  // Contact form: sends to Formspree in the background and reports the result
+  // inline, so the visitor stays on the page.
+  (function(){
+    var form = document.getElementById('contact-form');
+    if(!form) return;
+    var status = form.querySelector('.form-status');
+    var btn = form.querySelector('button[type="submit"]');
+    var FAIL = "Your message didn't send. Check your connection and try again.";
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Sending\u2026';
+      status.className = 'form-status';
+      status.textContent = '';
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function(res){
+        if(res.ok){
+          form.reset();
+          status.classList.add('ok');
+          status.textContent = "Message sent. I'll reply to the email you gave.";
+          return;
+        }
+        return res.json().catch(function(){ return null; }).then(function(data){
+          var msg = (data && data.errors)
+            ? data.errors.map(function(x){ return x.message; }).join(' ')
+            : FAIL;
+          var e2 = new Error(msg);
+          e2.fromServer = true;
+          throw e2;
+        });
+      }).catch(function(err){
+        status.classList.add('err');
+        status.textContent = (err && err.fromServer) ? err.message : FAIL;
+      }).then(function(){
+        btn.disabled = false;
+        btn.textContent = 'Send message';
+      });
+    });
+  })();
 })();
 </script>
 </body>
