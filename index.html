@@ -269,6 +269,12 @@
   }
   .entry p{ margin-top:.55rem; font-size:.93rem; line-height:1.75; }
   .entry .stack{ margin-top:.7rem; font-size:.78rem; color:var(--ink-soft); }
+  .entry .badge{
+    display:inline-block; margin-left:.55rem; vertical-align:1px;
+    font-family:'Instrument Sans', sans-serif; font-style:normal;
+    font-size:.66rem; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--accent); border:1px solid currentColor; padding:.05rem .4rem;
+  }
   .entry ul{ list-style:none; margin-top:.6rem; }
   .entry ul li{ font-size:.88rem; line-height:1.7; padding-left:1rem; position:relative; color:#2c382f; }
   .entry ul li::before{ content:''; position:absolute; left:0; top:.72em; width:5px; height:1px; background:var(--ink-faint); }
@@ -287,6 +293,8 @@
   .group{ margin-top:2rem; }
   .group .items{ list-style:none; margin-top:.6rem; display:flex; flex-wrap:wrap; gap:.35rem 1.3rem; }
   .group .items li{ font-size:.93rem; color:#2c382f; }
+  .group .items.minor{ margin-top:.4rem; gap:.2rem 1rem; }
+  .group .items.minor li{ font-size:.8rem; color:var(--ink-soft); }
 
   .empty{ padding:1.6rem 0; font-family:'Fraunces',serif; font-style:italic; color:var(--ink-faint); }
 
@@ -561,23 +569,32 @@
         <section class="panel" id="panel-about" aria-labelledby="h-about">
           <h2 id="h-about">About me</h2>
           <div class="lede">Computer science at Florida State University</div>
-          <p>I'm pursuing a master's in computer science at FSU via the project path. I look forward to conducting my own research and making contributions to the field.</p>
-          <p>I'm interested in how AI and machine learning get built, and in using them effectively without being careless about it.</p>
-          <p>Outside of computer science I travel as much as I can. I studied in Valencia, Spain in spring 2024 and have been to around 26 countries. Getting to know different cultures is a large part of why I started learning Spanish and Arabic.</p>
+          <p>I'm a master's student in computer science at Florida State, on the project track, which means instead of a thesis I'm building something end to end. Mine is <a href="#work" data-tab="work">Misophonia-Aware Noise Cancellation</a>: people with misophonia pick the specific sounds that set them off, and their headphones learn to block those instead of muting everything.</p>
+          <p>I'm drawn to the places where people meet the technology: how AI and machine learning get built, and how to use them without being careless about it. That's also why I like research like UBench, where most of my work was watching and listening to how people actually use a tool.</p>
+          <p>I grew up in Merton, Wisconsin, and wanted to be an aerospace engineer until partway through high school. CS won, but I'm still building space things; right now that's a satellite pass tracker in Java.</p>
+          <p>I travel as much as I can and have been to 28 countries, including a semester studying in Valencia in spring 2024. Getting to know other cultures is a big part of why I speak advanced Spanish and am learning Arabic, both Levantine and Moroccan Darija. The rest of the time I'm working my way through Tallahassee's parks, adding to my rock and mineral collection, or watching F1.</p>
 
           <div class="aside">
             <h3>At a glance</h3>
             <ul class="glance">
               <li>FSU computer science</li>
-              <li>Full-stack development</li>
+              <li>M.S. project: misophonia-aware audio</li>
               <li>MakeX Research Lab</li>
+              <li>TA, COP 3330</li>
+              <li>Full-stack development</li>
               <li>Responsible AI</li>
+              <li>Spanish &amp; Arabic</li>
               <li>Tallahassee, Florida</li>
             </ul>
           </div>
 
           <div class="aside updates">
             <h3>Recently</h3>
+            <div class="update">
+              <div class="when">October 2026</div>
+              <div class="what">Demo accepted at UIST 2026</div>
+              <p>I co-authored a demo of UBench, the reclaimed-wood workbench, which will be presented at ACM UIST in Detroit on November 2.</p>
+            </div>
             <div class="update">
               <div class="when">September 2026</div>
               <div class="what">Research paper submitted</div>
@@ -609,7 +626,21 @@
         <!-- SELECTED WORK -->
         <section class="panel" id="panel-work" aria-labelledby="h-work">
           <h2 id="h-work">Selected work</h2>
-          <div class="lede">Four projects I'd point at first</div>
+          <div class="lede">Five projects I'd point at first</div>
+
+          <article class="entry">
+            <h3>Misophonia-Aware Noise Cancellation</h3>
+            <div class="meta">M.S. project, 2026&ndash;27 <span class="badge">In progress</span></div>
+            <p>Misophonia makes certain everyday sounds, like chewing or tapping, feel unbearable, and regular noise cancellation blocks everything or nothing. In this React Native app, users pick their own triggers, and a PyTorch sound-detection model recognizes those sounds in real time so noise-canceling headphones can suppress just them while speech and everything else stay audible. It builds on research in semantic hearing and target sound extraction. I&rsquo;m also prototyping a visual counterpart: simulated VR &ldquo;blackout glasses&rdquo; that let users black out chosen parts of their view.</p>
+            <div class="stack">Python, PyTorch, React Native, real-time audio processing, sound event detection, target sound extraction</div>
+          </article>
+
+          <article class="entry">
+            <h3>Satellite pass tracker</h3>
+            <div class="meta">Personal project, 2026 <span class="badge">In progress</span></div>
+            <p>A Java service that tracks real satellites, starting with the ISS. It pulls live orbital data from CelesTrak, uses Orekit&rsquo;s SGP4 propagator to compute where each satellite is, and predicts when it will pass over any location on Earth: rise, peak, and set times, with elevation and direction. The pass search is my own algorithm (a coarse scan, bisection, and a peak search), checked against Orekit&rsquo;s reference event detection. It reads the newer OMM format as well as legacy TLEs, since satellite catalog numbers outgrew the old five-digit format in July 2026. Passes are served through a REST API backed by PostgreSQL, with a live map, Docker Compose, and CI. I&rsquo;m writing every line by hand to get deep into Java and backend design.</p>
+            <div class="stack">Java, Spring Boot, Orekit, PostgreSQL, Docker, JUnit, Testcontainers, GitHub Actions, Leaflet</div>
+          </article>
 
           <article class="entry">
             <h3>F1 race winner predictor</h3>
@@ -631,6 +662,7 @@
             <p>A healthcare administration app that keeps patient, physician, and appointment records in sync across a web interface and a desktop one. Built on a RESTful API with Entity Framework for persistence and a MAUI frontend using MVVM, including real-time appointment conflict detection through LINQ.</p>
             <div class="stack">C#, .NET, MAUI, Entity Framework</div>
           </article>
+
           <!--
           <article class="entry">
             <h3>Charm builder</h3>
@@ -657,6 +689,33 @@
           </div>
 
           <div class="project-list">
+            <article class="entry" data-tags="ml">
+              <h3>Misophonia-Aware Noise Cancellation</h3>
+              <div class="meta">M.S. project, 2026&ndash;27 <span class="badge">In progress</span></div>
+              <p>Misophonia makes certain everyday sounds, like chewing or tapping, feel unbearable, and regular noise cancellation blocks everything or nothing. In this React Native app, users pick their own triggers, and a PyTorch sound-detection model recognizes those sounds in real time so noise-canceling headphones can suppress just them while speech and everything else stay audible. It builds on research in semantic hearing and target sound extraction. I&rsquo;m also prototyping a visual counterpart: simulated VR &ldquo;blackout glasses&rdquo; that let users black out chosen parts of their view.</p>
+              <div class="stack">Python, PyTorch, React Native, real-time audio processing, sound event detection, target sound extraction</div>
+            </article>
+
+            <article class="entry" data-tags="personal web">
+              <h3>Satellite pass tracker</h3>
+              <div class="meta">Personal project, 2026 <span class="badge">In progress</span></div>
+              <p>A Java service that tracks real satellites, starting with the ISS. It pulls live orbital data from CelesTrak, uses Orekit&rsquo;s SGP4 propagator to compute where each satellite is, and predicts when it will pass over any location on Earth: rise, peak, and set times, with elevation and direction. The pass search is my own algorithm (a coarse scan, bisection, and a peak search), checked against Orekit&rsquo;s reference event detection. It reads the newer OMM format as well as legacy TLEs, since satellite catalog numbers outgrew the old five-digit format in July 2026. Passes are served through a REST API backed by PostgreSQL, with a live map, Docker Compose, and CI. I&rsquo;m writing every line by hand to get deep into Java and backend design.</p>
+              <div class="stack">Java, Spring Boot, Orekit, PostgreSQL, Docker, JUnit, Testcontainers, GitHub Actions, Leaflet</div>
+            </article>
+
+            <article class="entry" data-tags="coursework ml">
+              <h3>How many biomarkers does it take?</h3>
+              <div class="meta">CAP 5771 &mdash; Data Mining, fall 2026, group project <span class="badge">In progress</span></div>
+              <p>A 2020 model predicted COVID-19 mortality from just three blood tests, but it struggled badly on patients from other hospitals. We're reproducing it and testing whether three is really the right number. We'll compare models with 1 to 20 features and four feature-selection methods, use SHAP to check the model leans on clinically meaningful markers, and validate on cohorts from New York and the Netherlands.</p>
+              <div class="stack">Python, XGBoost, SHAP</div>
+            </article>
+
+            <article class="entry" data-tags="web ml">
+              <h3>MatchOB</h3>
+              <div class="meta">Team project, fall 2026 <span class="badge">In progress</span></div>
+              <p>A browser extension that uses AI to match a resume to a job posting and autofill applications. I'm on the UX/QA team, building an anonymized test set of real resumes in varied layouts and writing labeled answer keys for evaluation.</p>
+            </article>
+
             <article class="entry" data-tags="coursework web systems">
               <h3>Baking contest management system</h3>
               <div class="meta">COP 4521 &mdash; Secure, Parallel and Distributed Applications, fall 2025</div>
@@ -734,31 +793,65 @@
         <!-- SKILLS -->
         <section class="panel" id="panel-skills" aria-labelledby="h-skills">
           <h2 id="h-skills">Skills</h2>
-          <div class="lede">What I reach for</div>
 
           <div class="group">
             <h3>Languages</h3>
             <ul class="items">
-              <li>Python</li><li>C</li><li>C++</li><li>C#</li><li>JavaScript</li>
-              <li>Go</li><li>x86-64 assembly</li><li>HTML &amp; CSS</li>
+              <li>Python</li><li>C++</li><li>Java</li><li>C</li><li>C#</li><li>JavaScript</li><li>SQL</li>
+            </ul>
+            <ul class="items minor">
+              <li>Go</li><li>x86-64 assembly (NASM)</li><li>Bash</li><li>HTML &amp; CSS</li><li>Racket</li><li>Scheme</li><li>OCaml</li>
             </ul>
           </div>
           <div class="group">
-            <h3>Frameworks and libraries</h3>
+            <h3>Web and mobile</h3>
             <ul class="items">
-              <li>React</li><li>Flask</li><li>FastAPI</li><li>Node.js</li><li>.NET</li><li>PyTorch</li>
+              <li>React</li><li>React Native</li><li>FastAPI</li><li>Flask</li><li>Spring Boot</li><li>RESTful APIs</li>
+            </ul>
+            <ul class="items minor">
+              <li>.NET MAUI</li><li>Entity Framework</li><li>LINQ</li><li>MVVM</li><li>Node.js</li><li>Spring Data JPA</li><li>Flyway</li><li>Leaflet</li><li>SQLAlchemy</li><li>Alembic</li><li>Pydantic</li><li>Responsive design</li><li>Accessibility</li>
             </ul>
           </div>
           <div class="group">
-            <h3>Data and machine learning</h3>
+            <h3>Machine learning and data</h3>
             <ul class="items">
-              <li>PostgreSQL</li><li>SQLite</li><li>Machine learning</li><li>Natural language processing</li>
+              <li>PyTorch</li><li>XGBoost</li><li>Natural language processing</li><li>Real-time audio ML</li>
+            </ul>
+            <ul class="items minor">
+              <li>SHAP</li><li>TF-IDF</li><li>Logistic regression</li><li>Regression models</li><li>Temporal graph networks</li><li>Feature selection</li><li>Whisper (mlx-whisper)</li><li>Matplotlib</li><li>Faker</li>
             </ul>
           </div>
           <div class="group">
-            <h3>Practice</h3>
+            <h3>Databases</h3>
             <ul class="items">
-              <li>Full-stack development</li><li>Parallel computing</li><li>Git and GitHub</li><li>Figma</li>
+              <li>PostgreSQL</li><li>MySQL</li><li>SQLite</li>
+            </ul>
+            <ul class="items minor">
+              <li>Relational database design</li><li>Schema migrations</li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Systems and tools</h3>
+            <ul class="items">
+              <li>Git and GitHub</li><li>Docker</li><li>Unix/Linux</li><li>Parallel computing</li>
+            </ul>
+            <ul class="items minor">
+              <li>GitHub Actions CI</li><li>JUnit</li><li>Testcontainers</li><li>Maven</li><li>Orekit</li><li>Python multiprocessing</li><li>g++ and makefiles</li><li>Debugging</li><li>Flex</li><li>Graphviz</li><li>GMP</li><li>Encryption (Fernet)</li><li>Role-based access control</li><li>Figma</li><li>Onshape</li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Research</h3>
+            <ul class="items">
+              <li>User studies</li><li>Qualitative coding</li>
+            </ul>
+            <ul class="items minor">
+              <li>ATLAS.ti</li><li>Think-aloud studies</li><li>Semi-structured interviews</li><li>Pre/post questionnaires</li><li>Codebook design</li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Spoken</h3>
+            <ul class="items">
+              <li>English</li><li>Spanish (advanced)</li><li>Arabic (learning)</li>
             </ul>
           </div>
         </section>
